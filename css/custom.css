@@ -5,13 +5,28 @@
   font-style: normal;
   font-display: swap;
 }
+/* ── 글꼴 · 글자색 기준 (두 페이지 공통) ────────────────────
+   글자색: 제목 #222 · 본문 #444 · 보조 #666 · 강조 글자와 링크 #4c5ce0.
+   흰 배경, #f9f9ff, 배너 이미지(거의 흰색) 위에서 모두 대비 4.5:1 이상이다.
+   #8490ff(2.8:1)와 #999(2.85:1)는 글자에 쓰지 않는다 — #8490ff는 점 · 테두리 같은 장식 전용. */
 body, p { font-family: "Pretendard", "Roboto", sans-serif; word-break: keep-all; }
 h1, h2, h3, h4, h5, h6 { font-family: "Pretendard", "Heebo", sans-serif; }
 /* 템플릿 선택자가 위 두 줄보다 구체적인 곳 — 그대로 두면 한글이 OS 기본 글꼴로 대체된다. */
-.main_title h2, .f_title h3 { font-family: "Pretendard", "Heebo", sans-serif; }
-.main_title p, .f_widget p, .header_area .navbar .nav .nav-item .nav-link { font-family: "Pretendard", "Roboto", sans-serif; }
+.main_title h2, .f_title h3, .welcome_text h4, .wel_item h4, .feature_item h4,
+.home_banner_area .banner_inner .banner_content h2 { font-family: "Pretendard", "Heebo", sans-serif; }
+.main_title p, .f_widget p, .welcome_text p, .wel_item p, .banner_btn,
+.home_banner_area .banner_inner .banner_content h5,
+.home_banner_area .banner_inner .banner_content p,
+.header_area .navbar .nav .nav-item .nav-link { font-family: "Pretendard", "Roboto", sans-serif; }
+/* 부트스트랩 기본 링크색 #007bff는 흰 배경에서 3.98:1이다. */
+a { color: #4c5ce0; }
+a:hover, a:focus { color: #3443b8; }
+/* 템플릿의 b, sup, sub, u, del { color: #f8b600 }(노랑, 1.8:1)을 끈다 — 굵은 글씨는 주변 글자색을 따른다. */
+b, sup, sub, u, del { color: inherit; }
+.main_title p { color: #555; }
 /* 상단 배너 이미지가 거의 흰색이라 브랜드는 고정 전에도 어두운 색이어야 읽힌다. */
 .navbar-brand.brand-text { font: 700 22px/1.2 "Pretendard", "Heebo", sans-serif; color: #222; letter-spacing: .5px; }
+.navbar-toggler span { background: #4c5ce0; }
 .tools_expert .skill_main .skill_item { margin-bottom: 22px; }
 .tools_expert .skill_main .skill_item:last-child { margin-bottom: 0; }
 .tools_expert .skill_main .skill_item h4 {
@@ -42,6 +57,10 @@ h1, h2, h3, h4, h5, h6 { font-family: "Pretendard", "Heebo", sans-serif; }
 .f_widget p a { color: inherit; text-decoration: underline; }
 .banner_content h2 { text-transform: none; }
 .main_title h2 { text-transform: none; }
+.home_banner_area .banner_inner .banner_content p { font-size: 16px; line-height: 1.8; color: #444; }
+.welcome_text p { font-size: 15px; line-height: 1.8; color: #444; }
+/* 통계 카드의 라벨 — 위 규칙과 특이성이 같아 뒤에 둔다. */
+.wel_item p { font-size: 14px; line-height: 24px; color: #666; }
 .home_banner_area .banner_inner { padding: 160px 0 90px; }
 .home_banner_area .banner_inner .home_left_img { display: block; padding-top: 0; text-align: center; }
 .home_left_img .profile-photo {
@@ -81,36 +100,45 @@ h1, h2, h3, h4, h5, h6 { font-family: "Pretendard", "Heebo", sans-serif; }
   border: 3px solid #8490ff;
   box-shadow: 0 0 0 4px rgba(132, 144, 255, .15);
 }
-.timeline_date { font-size: 13px; font-weight: 700; color: #8490ff; margin-bottom: 6px; }
+.timeline_date { font-size: 14px; font-weight: 700; color: #4c5ce0; margin-bottom: 6px; }
 .timeline_item h4 { font-size: 17px; font-weight: 700; color: #222; margin-bottom: 8px; }
-.timeline_item p { margin-bottom: 0; line-height: 1.75; color: #777; }
-.banner_btn.btn_resume {
-  margin-left: 12px;
-  background-image: none;
-  background: transparent;
-  border: 1px solid rgba(255, 255, 255, .55);
+.timeline_item p { margin-bottom: 0; line-height: 1.75; color: #444; }
+/* 흰 글씨가 읽히도록 템플릿의 연보라 · 하늘색 그라디언트(흰 글씨 대비 2.1~2.8:1)를 짙게 바꾼다(4.7:1 이상). */
+.banner_btn {
+  font-size: 14px; font-weight: 600;
+  background-image: linear-gradient(to right, #4c5ce0 0%, #3a6fd8 48%, #4c5ce0 100%);
+  /* 두 버튼이 한 줄에 안 들어가 줄바꿈되어도 서로 붙지 않게 아래 여백을 둔다. */
+  margin: 0 8px 10px 0;
 }
-.banner_btn.btn_resume:hover { border-color: #8490ff; color: #8490ff; }
+/* 보조 버튼은 밝은 배너 위의 테두리 버튼 — 흰 글씨 · 흰 테두리였을 때는 보이지 않았다. */
+.banner_btn.btn_resume {
+  line-height: 48px;
+  background: transparent;
+  border: 1px solid #4c5ce0;
+  color: #4c5ce0;
+}
+.banner_btn.btn_resume:hover { background: #4c5ce0; color: #fff; }
 .feature_area .feature_item { text-align: left; height: 100%; border: 1px solid #ececf6; border-radius: 10px; padding: 30px 26px; }
 .welcome_text .wel_item { height: 100%; }
 .feature_inner [class*="col-"] { margin-bottom: 30px; }
 .aim_feature { padding: 34px; }
-.fmeta { font-size: 13px; color: #999; margin: 6px 0 14px; }
+.fmeta { font-size: 14px; color: #666; margin: 6px 0 14px; }
 .fbullets { list-style: none; margin: 0 0 14px; padding: 0; }
-.fbullets li { position: relative; padding-left: 18px; margin-bottom: 10px; font-size: 14px; line-height: 1.75; color: #666; }
+.fbullets li { position: relative; padding-left: 18px; margin-bottom: 10px; font-size: 15px; line-height: 1.75; color: #444; }
 .fbullets li::before { content: ""; position: absolute; left: 0; top: 10px; width: 7px; height: 7px; border-radius: 50%; background: #8490ff; opacity: .6; }
-.fbullets b { color: #333; font-weight: 700; }
+.fbullets b { color: #222; font-weight: 700; }
+/* 글 속 링크는 강조 수치(.metric)와 색이 같으므로 밑줄로 구분한다. */
+.fbullets a { text-decoration: underline; }
 .metric { color: #4c5ce0; font-weight: 700; }
+.plinks { color: #666; }
 .plinks a { font-weight: 700; }
 .aim_feature .fbullets { max-width: 820px; }
-@media (max-width: 991px) {
-  .banner_btn.btn_resume { margin-left: 8px; }
+@media (max-width: 575px) {
+  .banner_btn { padding: 0 28px; }
 }
 
 /* ── 개발일지 (devlog.html) ─────────────────────────────── */
-/* 글자색 기준: 제목 #222 · 본문 #444 · 보조 #666 · 강조 글자 #4c5ce0.
-   흰 배경, #f9f9ff 상자, 배너 이미지(거의 흰색) 위에서 모두 대비 4.5:1 이상이다.
-   #8490ff는 2.8:1이라 점 · 테두리 같은 장식에만 쓰고 글자에는 쓰지 않는다. */
+/* 글자색은 파일 맨 위의 공통 기준을 따른다. */
 .devlog_banner {
   z-index: 1;
   background: url(../img/banner/home-banner.jpg) no-repeat scroll center center;
@@ -139,15 +167,13 @@ h1, h2, h3, h4, h5, h6 { font-family: "Pretendard", "Heebo", sans-serif; }
   .devlog_stats { gap: 22px; }
   .devlog_stats .dl_stat b { font-size: 24px; }
 }
-/* 템플릿의 b { color: #f8b600 }(노랑, 1.8:1)이 본문의 굵은 글씨에 새지 않게 한다. */
 .devlog_area b { color: #222; }
-.devlog_area .main_title p { color: #555; }
 .devlog_area .timeline { max-width: 780px; }
 .devlog_area .timeline_item { padding-bottom: 46px; }
 .devlog_range { font-size: 14px; font-weight: 700; color: #4c5ce0; margin-bottom: 6px; }
 .devlog_range .commits { color: #666; font-weight: 500; }
 .devlog_area .timeline_item h4 { font-size: 20px; margin-bottom: 10px; }
-.devlog_area .timeline_item > p { margin-bottom: 16px; color: #444; }
+.devlog_area .timeline_item > p { margin-bottom: 16px; }
 .devlog_days { list-style: none; margin: 0 0 18px; padding: 0; }
 .devlog_days li {
   display: flex; gap: 16px; padding: 9px 0; border-top: 1px solid #f0f0f7;
