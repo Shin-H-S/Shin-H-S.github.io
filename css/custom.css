@@ -57,6 +57,8 @@ b, sup, sub, u, del { color: inherit; }
 .f_widget p a { color: inherit; text-decoration: underline; }
 .banner_content h2 { text-transform: none; }
 .main_title h2 { text-transform: none; }
+/* 프로젝트 카드 제목 — 템플릿의 대문자 변환은 YOLOv11 · Go_Gachi 같은 고유 표기를 바꿔 버린다. */
+.feature_item h4 { text-transform: none; }
 .home_banner_area .banner_inner .banner_content p { font-size: 16px; line-height: 1.8; color: #444; }
 .welcome_text p { font-size: 15px; line-height: 1.8; color: #444; }
 /* 통계 카드의 라벨 — 위 규칙과 특이성이 같아 뒤에 둔다. */
