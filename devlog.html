@@ -1,426 +1,383 @@
 <!doctype html>
 <html lang="ko">
-    <head>
-        <!-- Required meta tags -->
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-        <link rel="icon" href="img/favicon.png" type="image/png">
-        <title>개발일지 — AIM 8주의 기록과 재가동 | 신현수</title>
-        <meta name="description" content="AI 품질 모니터링 서비스 AIM을 기획부터 실서비스 운영까지 완주한 8주, 넉 달의 무인 운영, 그리고 재가동의 기록. 저장소 실측(커밋·머지·마이그레이션)으로 재구성한 개발일지입니다.">
-        <meta property="og:type" content="article">
-        <meta property="og:title" content="개발일지 — AIM 8주의 기록과 재가동">
-        <meta property="og:description" content="혼자서 기획부터 실서비스 운영까지, 그리고 넉 달 뒤의 재가동. 커밋 494 · 머지 204 · 테스트 968, 그리고 각 기간을 정의한 사건들.">
-        <meta property="og:url" content="https://shin-h-s.github.io/devlog.html">
-        <meta property="og:locale" content="ko_KR">
-        <meta property="og:image" content="https://shin-h-s.github.io/img/og-image.png">
-        <meta property="og:image:width" content="1200">
-        <meta property="og:image:height" content="630">
-        <meta name="twitter:card" content="summary_large_image">
-        <!-- Bootstrap CSS -->
-        <link rel="stylesheet" href="css/bootstrap.css">
-        <link rel="stylesheet" href="vendors/linericon/style.css">
-        <link rel="stylesheet" href="css/font-awesome.min.css">
-        <link rel="stylesheet" href="vendors/owl-carousel/owl.carousel.min.css">
-        <link rel="stylesheet" href="vendors/lightbox/simpleLightbox.css">
-        <link rel="stylesheet" href="vendors/nice-select/css/nice-select.css">
-        <link rel="stylesheet" href="vendors/animate-css/animate.css">
-        <link rel="stylesheet" href="vendors/flaticon/flaticon.css">
-        <!-- main css -->
-        <link rel="stylesheet" href="css/style.css">
-        <link rel="stylesheet" href="css/responsive.css">
-        <link rel="stylesheet" href="css/custom.css?v=10">
-    </head>
-    <body>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="icon" href="assets/favicon.png" type="image/png" sizes="64x64">
+	<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+	<title>개발일지 — AIM 8주의 기록과 재가동 | 신현수</title>
+	<meta name="description" content="AI 품질 모니터링 서비스 AIM을 기획부터 실서비스 운영까지 완주한 8주, 넉 달의 무인 운영, 그리고 재가동의 기록. 저장소 실측(커밋·머지·마이그레이션)으로 재구성한 개발일지입니다.">
+	<meta property="og:type" content="article">
+	<meta property="og:title" content="개발일지 — AIM 8주의 기록과 재가동">
+	<meta property="og:description" content="혼자서 기획부터 실서비스 운영까지, 그리고 넉 달 뒤의 재가동. 커밋 494 · 머지 204 · 테스트 968, 그리고 각 기간을 정의한 사건들.">
+	<meta property="og:url" content="https://shin-h-s.github.io/devlog.html">
+	<meta property="og:locale" content="ko_KR">
+	<meta property="og:image" content="https://shin-h-s.github.io/img/og-image.png">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<meta name="twitter:card" content="summary_large_image">
+	<link rel="preload" href="fonts/pretendard-subset.woff2" as="font" type="font/woff2" crossorigin>
+	<link rel="stylesheet" href="assets/site.css?v=6">
+	<script>document.documentElement.className = "js";</script>
+</head>
+<body class="page-log">
+	<a class="skip" href="#main">본문으로 건너뛰기</a>
 
-        <!--================Header Menu Area =================-->
-        <header class="header_area">
-            <div class="main_menu" id="mainNav">
-            	<nav class="navbar navbar-expand-lg navbar-light">
-					<div class="container box_1620">
-						<!-- Brand and toggle get grouped for better mobile display -->
-						<a class="navbar-brand logo_h brand-text" href="index.html">fox_shin</a>
-						<button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-							<span class="icon-bar"></span>
-							<span class="icon-bar"></span>
-							<span class="icon-bar"></span>
-						</button>
-						<!-- Collect the nav links, forms, and other content for toggling -->
-						<div class="collapse navbar-collapse offset" id="navbarSupportedContent">
-							<ul class="nav navbar-nav menu_nav ml-auto">
-								<li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
-								<li class="nav-item"><a class="nav-link" href="index.html#about">소개</a></li>
-								<li class="nav-item"><a class="nav-link" href="index.html#projects">프로젝트</a></li>
-								<li class="nav-item active"><a class="nav-link" href="devlog.html">개발일지</a></li>
-								<li class="nav-item"><a class="nav-link" href="index.html#career">경력 · 교육</a></li>
-								<li class="nav-item"><a class="nav-link" href="resume.pdf" download="신현수_이력서.pdf">이력서 PDF</a></li>
-							</ul>
-							</div>
-					</div>
-            	</nav>
-            </div>
-        </header>
-        <!--================Header Menu Area =================-->
+	<header class="top">
+		<div class="wrap">
+			<a class="brand" href="index.html">fox_shin</a>
+			<nav class="nav" id="nav" aria-label="주요 메뉴">
+				<a href="index.html#about">소개</a>
+				<a href="index.html#projects">프로젝트</a>
+				<a href="devlog.html" aria-current="page">개발일지</a>
+				<a href="index.html#career">경력 · 교육</a>
+				<a href="#contact">연락</a>
+			</nav>
+			<a class="pill" href="resume.pdf" download="신현수_이력서.pdf">이력서 PDF</a>
+			<button class="menu-btn" type="button" aria-label="메뉴" aria-expanded="false" aria-controls="nav">
+				<span class="bars" aria-hidden="true"></span>
+			</button>
+		</div>
+	</header>
 
-        <!--================Devlog Banner Area =================-->
-        <section class="devlog_banner">
-            <div class="banner_inner">
-				<div class="container">
-					<div class="dl_label">Devlog · AIM</div>
-					<h1>혼자서 실서비스까지,<br><span class="accent">8주의 기록, 그리고 재가동</span></h1>
-					<p class="dl_sub">AI 품질 모니터링 플랫폼 AIM을 기획부터 운영까지 완주한 과정입니다. 기억이 아니라 저장소 실측 — 커밋 날짜, 머지 이력, 마이그레이션 — 에서 재구성했고, 각 주를 정의한 사건을 함께 남겼습니다. 8주의 구축 뒤에는 넉 달의 무인 운영과 재가동이 이어집니다. <a href="https://qaaimsync.com" target="_blank" rel="noopener">라이브 서비스 ↗</a> · <a href="https://github.com/Shin-H-S/AIM" target="_blank" rel="noopener">저장소 ↗</a></p>
-					<div class="devlog_stats">
-						<div class="dl_stat"><b>494</b><span>커밋</span></div>
-						<div class="dl_stat"><b>204</b><span>머지</span></div>
-						<div class="dl_stat"><b>968</b><span>테스트</span></div>
-						<div class="dl_stat"><b>38</b><span>DB 마이그레이션</span></div>
-						<div class="dl_stat"><b>₩0</b><span>월 서버비</span></div>
+	<main id="main">
+		<section class="hero hero-log" aria-labelledby="log-title">
+			<div class="wrap">
+				<p class="crumb">Devlog · AIM</p>
+				<h1 id="log-title">혼자서 실서비스까지,<br>8주의 기록, 그리고 재가동</h1>
+				<p class="sub">AI 품질 모니터링 플랫폼 AIM을 기획부터 운영까지 완주한 과정입니다. 기억이 아니라 저장소 실측 — 커밋 날짜, 머지 이력, 마이그레이션 — 에서 재구성했고, 각 주를 정의한 사건을 함께 남겼습니다. 8주의 구축 뒤에는 넉 달의 무인 운영과 재가동이 이어집니다. <a href="https://qaaimsync.com" target="_blank" rel="noopener">라이브 서비스 ↗</a> · <a href="https://github.com/Shin-H-S/AIM" target="_blank" rel="noopener">저장소 ↗</a></p>
+				<dl class="stats">
+					<div><dt>커밋</dt><dd>494</dd></div>
+					<div><dt>머지</dt><dd>204</dd></div>
+					<div><dt>테스트</dt><dd>968</dd></div>
+					<div><dt>DB 마이그레이션</dt><dd>38</dd></div>
+					<div><dt>월 서버비</dt><dd>₩0</dd></div>
+				</dl>
+			</div>
+		</section>
+
+		<section class="log" aria-labelledby="log-h">
+			<div class="wrap">
+				<nav class="toc" data-toc aria-label="개발일지 목차">
+					<details>
+						<summary><span>목차</span><span class="now"></span></summary>
+						<div class="toc-list">
+							<p class="toc-cap" aria-hidden="true"><span>기록</span><span>커밋</span></p>
+							<ol>
+								<li><a class="plain" href="#metrics">지표 추이</a></li>
+							</ol>
+						</div>
+					</details>
+				</nav>
+
+				<div class="log-body">
+					<header class="log-head">
+						<h2 id="log-h">주차별 · 일자별 기록</h2>
+						<p>커밋 수는 저장소 실측(작성일 기준)이고, 각 기록의 마지막 블록은 그 기간을 정의한 사건입니다. 8주 차까지는 주 단위로, 그 뒤는 날짜 단위로 적었습니다.</p>
+					</header>
+
+					<article class="entry" id="log-0623">
+						<p class="entry-range">2026.06.23 — 06.29 <span class="commits">· 78 commits</span></p>
+						<h3>1주 차 — 기반과 첫 스캔</h3>
+						<p class="entry-lead">코드보다 기획 문서를 먼저 썼습니다. 제품 정의, 17단계 MVP 흐름, 완료 정의 15항목, 그리고 &ldquo;안 만들 것&rdquo;(K8s · 마이크로서비스 · 멀티리전)을 명문화한 것이 이후 모든 주의 속도를 만들었습니다.</p>
+						<button class="more-btn" type="button" aria-expanded="false" aria-controls="log-0623-days">세부 기록 4건</button>
+						<ul class="days" id="log-0623-days">
+							<li><span class="d">06.23–24</span><span class="t">모노레포 · Docker Compose · CI 골격, 사용자/프로젝트, JWT 인증과 소유권 검사</span></li>
+							<li><span class="d">06.25</span><span class="t">HTML meta 태그 도메인 소유권 검증 <span class="dim">— 검증 없이는 정기 검사 금지, 악용 방지를 초기 설계에</span></span></li>
+							<li><span class="d">06.26–27</span><span class="t">검사 상태 기계, 가용성 · SSL 스캔, Lighthouse 연동, 6카테고리 스코어링과 직전 비교의 뼈대</span></li>
+							<li><span class="d">06.28–29</span><span class="t">Playwright 시나리오 8종 스텝, 실패 스크린샷 · 콘솔 · 네트워크 증거 자동 수집</span></li>
+						</ul>
+						<div class="note">
+							<p class="note-label">이 주의 결정</p>
+							<p>SSRF 방어를 기능이 아니라 <b>제품 요구사항</b>으로 다뤘습니다. DNS 해석 IP 검증, 리다이렉트 재검증, 브라우저 아웃바운드 검증까지 3겹 — &ldquo;사용자 URL로 서버가 요청을 보내는&rdquo; 제품의 숙명이었습니다.</p>
+						</div>
+					</article>
+
+					<article class="entry" id="log-0630">
+						<p class="entry-range">2026.06.30 — 07.06 <span class="commits">· 108 commits</span></p>
+						<h3>2주 차 — 측정 위에 판단을 얹다</h3>
+						<p class="entry-lead">가장 커밋이 많았던 주입니다. AI 진단 리포트와 장애 감지 · 알림 파이프라인이 생겼습니다.</p>
+						<button class="more-btn" type="button" aria-expanded="false" aria-controls="log-0630-days">세부 기록 3건</button>
+						<ul class="days" id="log-0630-days">
+							<li><span class="d">06.30–07.01</span><span class="t">AI 진단 리포트 <span class="dim">— 결정론 리포트 + LLM 서술, 호출 실패 시 폴백으로 생성 자체는 절대 실패하지 않는 구조</span>, 장애 개폐와 알림</span></li>
+							<li><span class="d">07.03–04</span><span class="t">알림 이메일 opt-in 전환, 리포트 생성기 추적, 기준점(베이스라인) 지정</span></li>
+							<li><span class="d">07.05–06</span><span class="t">정기 검사 스케줄러, Lighthouse 개선 기회 Top 5, 운영 배포 준비</span></li>
+						</ul>
+						<div class="note">
+							<p class="note-label">이 주의 사건</p>
+							<p>비동기 경합 — 시나리오 실행이 검사 본체보다 늦게 끝나면 점수 · 비교 · 리포트가 미완성 데이터로 굳는 문제가 있었습니다. 순서를 강제하는 대신 <b>&ldquo;늦게 온 결과가 재계산을 트리거&rdquo;하는 재수렴</b>으로 풀었습니다. 도착 순서와 무관하게 같은 결과로 수렴합니다.</p>
+						</div>
+					</article>
+
+					<article class="entry" id="log-0707">
+						<p class="entry-range">2026.07.07 — 07.13 <span class="commits">· 89 commits</span></p>
+						<h3>3주 차 — 실서비스, 그리고 최초 기획 완성</h3>
+						<p class="entry-lead">자체 도메인 HTTPS 운영 전환과 보안 스택, 그리고 마지막 스코어링 축까지. 7월 13일 하루에만 27커밋이었습니다.</p>
+						<button class="more-btn" type="button" aria-expanded="false" aria-controls="log-0707-days">세부 기록 3건</button>
+						<ul class="days" id="log-0707-days">
+							<li><span class="d">07.07–08</span><span class="t">점수 산출 근거 저장, HTTPS 전환, 알림 채널 결정 번복을 ADR로 기록</span></li>
+							<li><span class="d">07.09–10</span><span class="t">배포 훅 토큰(해시만 저장 · 1회 노출), 배포 스크립트와 Discord 배포 요약 <span class="dim">— push부터 검사 · 알림까지 전자동 루프</span></span></li>
+							<li><span class="d">07.12–13</span><span class="t">보안 4종(비밀번호 재설정 · rate limit · 토큰 폐기 · 시나리오 시크릿), 서비스 유형 프리셋, <b>회귀 안정성 — 최초 기획의 마지막 조각</b>, 3화면 UX 개편</span></li>
+						</ul>
+						<div class="note">
+							<p class="note-label">이 주의 사건</p>
+							<p>비밀번호 재설정 직후 로그인이 401 — JWT <code>iat</code>(초 단위 절사)와 무효화 타임스탬프(마이크로초)의 정밀도 차이로 같은 1초 안에서 새 토큰이 무효 판정됐습니다. 테스트가 잡아낸 실버그였고, <b>서로 다른 시계를 비교할 땐 정밀도부터 맞춘다</b>는 교훈을 남겼습니다.</p>
+						</div>
+					</article>
+
+					<article class="entry" id="log-0714">
+						<p class="entry-range">2026.07.14 — 07.20 <span class="commits">· 35 commits</span></p>
+						<h3>4주 차 — 운영 성숙: 비용, 재해 대비, 무료 이전</h3>
+						<p class="entry-lead">커밋 수는 적지만 인프라가 가장 많이 움직인 주입니다.</p>
+						<button class="more-btn" type="button" aria-expanded="false" aria-controls="log-0714-days">세부 기록 5건</button>
+						<ul class="days" id="log-0714-days">
+							<li><span class="d">07.14</span><span class="t">빌드 캐시 68GB 발견 · 정리(디스크 76% → 19%), 배포 검사 워밍업, 이상 없는 정기 검사 LLM 생략(호출 ⅔ 절감), VM 다운사이징(<b>월 $140 → $49</b>), 리포트 문구 전면 한글화</span></li>
+							<li><span class="d">07.15</span><span class="t">오프박스 백업 · 복원 리허설 · 런북, VM 자체 경보, 외부 uptime 모니터 <span class="dim">— 재해 대비 4종 완성</span></span></li>
+							<li><span class="d">07.17</span><span class="t"><b>GCP → Oracle Cloud 무료 이전</b> — ARM 재빌드, DB 복원, DNS 컷오버. 런북이 그대로 실전 절차가 됐고 서버비가 0원이 됐습니다</span></li>
+							<li><span class="d">07.18–19</span><span class="t">홈 리디자인, 브랜드 마크 확정, 다크모드 전면 적용</span></li>
+							<li><span class="d">07.20</span><span class="t">문서 현행화, 콘솔 에러 감점화 <span class="dim">— &ldquo;점수는 후하게, 판정은 엄격하게&rdquo;의 무른 지점 보강</span></span></li>
+						</ul>
+						<div class="note">
+							<p class="note-label">이 주의 사건</p>
+							<p>홈 리디자인 배포가 자기 검사에서 <b>59점 F</b>를 받았습니다 — 시나리오가 옛 로그인 URL을 보고 있었습니다. 게이트 → 장애 감지 → Discord 경보 → 수정 → 99점 복구까지, 도구가 자기 회귀를 잡은 첫 실전 사례였습니다.</p>
+							<p>그리고 VM 다운사이징 후 Lighthouse 성능이 99 → 86으로 떨어졌는데, 서비스가 아니라 <b>측정기의 CPU</b>가 줄어든 것이었습니다. 절대값이 아니라 추이가 목적임을 재확인했습니다.</p>
+						</div>
+					</article>
+
+					<article class="entry" id="log-0721">
+						<p class="entry-range">2026.07.21 — 07.24 <span class="commits">· 28 commits</span></p>
+						<h3>5주 차 — 조사 에이전트</h3>
+						<p class="entry-lead">&ldquo;점수가 떨어졌다&rdquo;에서 <b>&ldquo;왜 떨어졌는지&rdquo;</b>로. 장애가 감지되면 에이전트가 자동으로 조사해 원인을 판정하고 Discord로 보고합니다. 평가셋 없이는 한 줄도 믿지 않는다는 원칙으로, 구현보다 평가 체계를 먼저 만들었습니다.</p>
+						<button class="more-btn" type="button" aria-expanded="false" aria-controls="log-0721-days">세부 기록 4건</button>
+						<ul class="days" id="log-0721-days">
+							<li><span class="d">1단계</span><span class="t">근본 원인 7유형 분류 체계, 평가셋 175건(유형당 25건, dev 91 / test 84 분리)과 채점기 — 실제 스캐너 의미론으로 재보정</span></li>
+							<li><span class="d">2단계</span><span class="t">조사 루프 · 도구 상자 · 트레이스, 결정론 폴백과 신뢰도</span></li>
+							<li><span class="d">3단계</span><span class="t">라우터 정책, 증거 카드 렌더러, LLM 판단 정책과 에스컬레이션</span></li>
+							<li><span class="d">4단계</span><span class="t">운영 연결 — DB 도구 상자, 트레이스 저장, 장애 훅, 조사 API · 결과 카드 UI · Discord 요약</span></li>
+						</ul>
+						<div class="note">
+							<p class="note-label">이 주의 사건</p>
+							<p>도그푸딩 통과 — 운영에 지연을 주입해 장애를 일으키자 에이전트가 자동 조사를 돌아 <code>server_slow</code>를 정확히 판정하고 Discord까지 보고했습니다. 그 과정에서 재현 판정 결함 2건을 스스로 드러내 수정했습니다. 남은 것은 나머지 원인 유형 도그푸딩과 게이트 승격입니다.</p>
+						</div>
+					</article>
+
+					<article class="entry" id="log-0726">
+						<p class="entry-range">2026.07.26 — 07.27 <span class="commits">· 16 commits</span></p>
+						<h3>6주 차 — 검증이 기능을 다시 만들다</h3>
+						<p class="entry-lead">에이전트를 자동 운영에 올려도 되는지 판정하는 주였습니다. 결과부터 말하면 통과했지만, 그 과정에서 <b>기능 하나가 통째로 새로 필요하다는 사실</b>이 드러났습니다.</p>
+						<button class="more-btn" type="button" aria-expanded="false" aria-controls="log-0726-days">세부 기록 4건</button>
+						<ul class="days" id="log-0726-days">
+							<li><span class="d">평가셋</span><span class="t">실전 사고 2건을 트레이스에서 그대로 케이스로 편입. 미뤄뒀던 원칙을 확정했습니다 — <b>실측 사고는 예외 없이 dev로</b>. 트레이스를 보고 코드를 고친 데이터라 test에 섞이면 최종 채점이 낙관 편향됩니다</span></li>
+							<li><span class="d">실험대</span><span class="t">서비스에 실사용자가 생겨 운영을 함부로 깨뜨릴 수 없게 됐습니다. <b>고의로 망가뜨려도 되는 별도 대상</b>을 만들었습니다 — 독립 서브도메인에 정적 페이지를 띄우고, 파일 교체 한 줄로 정상 · UI 파손 · 폼 이사 상태를 오갑니다</span></li>
+							<li><span class="d">판독기</span><span class="t">UI 파손과 시나리오 낡음을 가르는 신호를 새로 만들었습니다. <span class="dim">요소가 이사하면 그리로 가는 링크가 남고, 진짜 파손이면 아무것도 안 남는다</span> — 실패 시점 페이지의 내부 링크를 증거로 수집하고, 판정은 하지 않고 사실만 넘깁니다</span></li>
+							<li><span class="d">게이트</span><span class="t">한 번도 쓰지 않은 test 83건을 <b>딱 한 번</b> 채점 — 정확도 100%, 위험 방향 오분류 0건, LLM 호출은 3분의 1로 제한(83건 $0.06), 폴백 0건. 네 기준 전부 통과해 자동 조사를 승격했습니다</span></li>
+						</ul>
+						<div class="note">
+							<p class="note-label">이 주의 사건</p>
+							<p>실험대에서 폼을 다른 페이지로 옮기자 에이전트가 <b>&ldquo;실제 UI 파손&rdquo;이라고 확신 높게 오판</b>했습니다. 근거로 &ldquo;이동 흔적이 없다&rdquo;를 들었는데 — 운영에선 그 신호를 <b>애초에 수집한 적이 없었습니다.</b> 값 하나가 두 뜻을 지고 있었습니다. 평가셋에서 <code>None</code>은 &ldquo;찾아봤는데 없었다&rdquo;는 증거였고, 운영에선 &ldquo;찾아보지 않았다&rdquo;였는데, 화면에는 똑같이 &ldquo;흔적 없음&rdquo;으로 나갔습니다.</p>
+							<p>없는 증거를 인용해 확신하는 것 — 이 도구가 처음부터 하지 않겠다고 못 박은 바로 그 일이었습니다. &ldquo;없음&rdquo;과 &ldquo;모름&rdquo;을 분리하고, 진짜 신호를 수집하는 판독기를 만들고 나서야 두 유형이 각각 맞게 판정됐습니다. <b>같은 실수를 저장 계층에서 한 번 더</b> 했습니다 — 빈 목록이 falsy라 &ldquo;없음&rdquo;이 다시 &ldquo;모름&rdquo;으로 뭉개졌습니다.</p>
+							<p>합성 평가셋 100%가 증명하지 못한 것을 실험대가 이틀 만에 드러냈습니다. 그래서 승격 기록에는 점수와 함께 <b>이 수치가 무엇이 아닌지</b>도 적었습니다.</p>
+						</div>
+					</article>
+
+					<article class="entry" id="log-0728">
+						<p class="entry-range">2026.07.28 — 08.01 <span class="commits">· 68 commits</span></p>
+						<h3>7주 차 — 안전망 위에서 갈아엎고, 실험대가 또 결함을 잡다</h3>
+						<p class="entry-lead">인증 체계를 통째로 바꾸는 주였습니다. 순서가 핵심이었습니다 — <b>깨질 곳을 지켜볼 E2E를 먼저 깔고</b>, 그 위에서 갈아엎었습니다.</p>
+						<button class="more-btn" type="button" aria-expanded="false" aria-controls="log-0728-days">세부 기록 4건</button>
+						<ul class="days" id="log-0728-days">
+							<li><span class="d">세션</span><span class="t">액세스 토큰을 localStorage에서 httpOnly 쿠키 + double-submit CSRF로 전환 — XSS 토큰 탈취 표면을 원천 제거. 활동 중인 세션은 서버가 응답에 쿠키를 다시 실어 조용히 연장합니다(sliding session). 미리 깔아 둔 Playwright E2E가 심판 역할을 실제로 했습니다</span></li>
+							<li><span class="d">감시</span><span class="t">감시를 세 겹으로 — 서비스 메트릭 경보(큐 정체 · <b>스케줄러 심장박동</b> · 인시던트), VM 헬스, 그리고 VM이 통째로 죽으면 유일하게 살아남는 GitHub Actions 외부 프로브. 심장박동은 &ldquo;아무 일도 안 일어나는 형태의 장애&rdquo;를 잡기 위한 것입니다</span></li>
+							<li><span class="d">백업</span><span class="t">복원 리허설을 원커맨드 · 자동 판정으로 만들어 실백업으로 합격 확인, 주간 부트 볼륨 백업과 시크릿 번들 암호화 오프박스까지 — <span class="dim">복원해 본 적 없는 백업은 백업이 아니다</span></span></li>
+							<li><span class="d">에이전트</span><span class="t">실패 스크린샷을 판별 호출에 vision 증거로 동봉(별도 전처리 호출 없이 — 예산 계측이 공짜가 되는 설계), ssl 전용 실험대를 만들어 <b>5개 유형 전부를 실제 장애로 정판정 검증 완료</b></span></li>
+						</ul>
+						<div class="note">
+							<p class="note-label">이 주의 사건</p>
+							<p>6주 차에 &ldquo;SSL 무효는 운영에서 위조할 수 없다&rdquo;고 한계로 적어 두었습니다. 그 한계를 지우려고 인증서를 고의로 깨뜨리는 실험대를 만들었는데 — 첫 가동에서 에이전트가 <b>&ldquo;서비스 다운&rdquo;이라고 오판</b>했습니다.</p>
+							<p>파 보니 에이전트는 무죄였습니다. 인증서가 깨지면 가용성 요청 자체가 TLS에서 실패하는데, 검사 파이프라인이 <b>&ldquo;가용성 통과 시에만 SSL 검사&rdquo;</b>로 짜여 있었습니다. SSL 검사가 존재하는 이유인 바로 그 상황에서 SSL 검사가 실행되지 않는 구조 — 증거가 비니 규칙은 정확하게 틀린 결론을 냈습니다. 게이트를 걷어내고 &ldquo;확인 불가(다운)&rdquo;와 &ldquo;무효(인증서 문제)&rdquo;를 구분하게 고치자 정판정이 나왔습니다.</p>
+							<p>합성 평가셋이 못 잡는 결함을 실험대가 잡은 두 번째 사례입니다. 평가셋의 SSL 케이스는 &ldquo;증거가 기록돼 있다&rdquo;를 전제하고 있었고, 그 전제 자체가 틀려 있었습니다.</p>
+						</div>
+					</article>
+
+					<article class="entry" id="log-0802">
+						<p class="entry-range">2026.08.02 <span class="commits">· 11 commits</span></p>
+						<h3>8주 차 — 하루의 리디자인, 채점자는 제품 자신</h3>
+						<p class="entry-lead">기능 완성기가 끝나 화면에 투자한 날입니다. 아침에 기획을 쓰고, 세 단계로 나눠 저녁까지 전부 운영에 올렸습니다. 정의는 한 문장 — <b>&ldquo;측정 보고서를 판정 관제판으로&rdquo;</b>. 색을 바꾸는 게 아니라 정보 위계를 다시 세우는 일이었습니다.</p>
+						<button class="more-btn" type="button" aria-expanded="false" aria-controls="log-0802-days">세부 기록 4건</button>
+						<ul class="days" id="log-0802-days">
+							<li><span class="d">판정</span><span class="t">모든 화면의 첫 블록이 &ldquo;배포해도 되는가&rdquo;에 답하게 — 결과 화면 판정 헤더(에이전트 결론 병합), AI 진단의 <b>결론 · 원인 · 조치 3단 구조화</b>. 스키마는 안 바꾸고 요약의 서식만 계약으로 만들어, 운영 LLM이 그 서식을 정확히 따르는 것까지 실검증했습니다</span></li>
+							<li><span class="d">관제판</span><span class="t">대시보드의 통계 4장(평시 0의 나열)을 <b>&ldquo;지금 조치 필요&rdquo;</b> 스트립으로 — 인시던트 · 검사 실패 · 인증 대기가 심각도순으로 뜨고 각 칩이 해당 화면으로 직행합니다. 비활성 &ldquo;검증 필요&rdquo; 버튼 같은 막다른 길은 전부 다음 행동으로 교체</span></li>
+							<li><span class="d">타임라인</span><span class="t">인시던트를 알림 목록이 아니라 <b>생애</b>로 — 발생 → 에이전트 조사(원인 · 조치) → 해소가 한 카드에서 완결되고, 조사 피드백을 이 화면으로 승격해 평가 루프의 입력이 흐르게 했습니다</span></li>
+							<li><span class="d">검증</span><span class="t">미리 깔아 둔 E2E가 세 단계 내내 심판을 섰고, 각 배포의 합격 판정은 배포 훅이 트리거하는 자기 검사가 내렸습니다</span></li>
+						</ul>
+						<div class="note">
+							<p class="note-label">이 주의 사건</p>
+							<p>리디자인의 정량 목표를 &ldquo;접근성 96점 이상&rdquo;으로 걸었습니다. 접근성을 채점해 주는 서비스가 자기 접근성 93점인 것은 서사의 구멍이었으니까요. 감점 사유는 어디서 얻었나 — <b>AIM이 AIM을 검사한 Lighthouse 원본</b>에서 꺼냈습니다.</p>
+							<p>대비가 모자란 버튼과 어긋난 제목 순서를 고치고 배포하면, 배포 훅이 자기 검사를 돌리고, 그 점수가 수선의 합격 여부를 판정합니다. 이 루프를 두 바퀴 돌아 <b>93 → 95 → 100</b>. 목표는 96이었는데 만점이 나왔습니다. 제품이 자기 자신의 리디자인을 채점한 셈입니다.</p>
+						</div>
+					</article>
+
+					<article class="entry" id="log-0803">
+						<p class="entry-range">2026.08.03 <span class="commits">· 6 commits</span></p>
+						<h3>8주 차, 밤을 넘겨 — 마지막 보안 층과 경보의 범위</h3>
+						<p class="entry-lead">리디자인을 올린 날 밤을 넘겨, 지난 기록 끝에 NEXT로 적어 둔 두 가지를 마저 닫았습니다.</p>
+						<button class="more-btn" type="button" aria-expanded="false" aria-controls="log-0803-days">세부 기록 4건</button>
+						<ul class="days" id="log-0803-days">
+							<li><span class="d">CSP</span><span class="t">인라인 스크립트 실행을 막는 <b>nonce 기반 CSP</b>로 전환해 unsafe-inline을 걷어냈습니다. 정책은 요청마다 nonce를 만드는 미들웨어 한 곳에서만 내보냅니다 <span class="dim">— 프록시에서도 정책을 내보내면 둘의 교집합이 적용돼 nonce가 무력해집니다</span></span></li>
+							<li><span class="d">경보</span><span class="t">운영자 경보를 내가 운영하는 프로젝트로 한정하고, 울리는 조건을 &ldquo;열린 장애가 있다&rdquo;에서 <b>&ldquo;건수가 늘었다&rdquo;</b>로 바꿨습니다 <span class="dim">— 다른 사용자의 장애가 열려 있는 동안 새 장애 알림이 붙들리던 문제</span></span></li>
+							<li><span class="d">판독</span><span class="t">실험대의 UI 파손 실험에서 에이전트가 실패 스크린샷 속 에러 배너의 문구를 읽어 그대로 인용했습니다 — 스크린샷을 증거로 쓰는 경로까지 실제 장애로 확인</span></li>
+							<li><span class="d">의존성</span><span class="t">Dependabot 주간 점검 도입 — 마이너 · 패치는 묶음 PR로. 켜자마자 첫 제안들이 올라왔고, 그중 CI 액션 세 건은 넉 달 뒤 재가동 날에야 병합됩니다 <span class="dim">— 이 날 커밋 6건 중 3건이 그 제안입니다</span></span></li>
+						</ul>
+					</article>
+
+					<article class="entry" id="log-0804">
+						<p class="entry-range">2026.08.04 — 12.02 <span class="commits">· 0 commits</span></p>
+						<h3>무인 운영 넉 달 — 손대지 않은 서비스가 남긴 것</h3>
+						<p class="entry-lead">커밋이 한 줄도 없던 넉 달입니다. 그동안에도 서비스는 6시간마다 자기 자신을 검사했습니다. 돌아와서 가장 먼저, 그 기간을 기억이 아니라 실측으로 다시 읽었습니다.</p>
+						<button class="more-btn" type="button" aria-expanded="false" aria-controls="log-0804-days">세부 기록 3건</button>
+						<ul class="days" id="log-0804-days">
+							<li><span class="d">버틴 것</span><span class="t">재가동 직전까지 정기 검사 <b>490회 전부 완료, 전부 A등급</b>. 가용성 실패 0회, 검사 간격은 한 번도 6시간 1분을 넘지 않았습니다</span></li>
+							<li><span class="d">쌓인 것</span><span class="t">보안 권고가 프런트 56건 · 파이썬 22건, 그리고 병합하지 못한 채 쌓인 의존성 PR들</span></li>
+							<li><span class="d">약해진 것</span><span class="t">VM 밖에서 서비스를 지켜보던 GitHub Actions 프로브 — 15분 간격(하루 96회)으로 건 예약 실행이 8월에는 하루 22회, 12월 초에는 <b>하루 1회</b>까지 줄어 있었습니다</span></li>
+						</ul>
+						<div class="note">
+							<p class="note-label">이 기간의 발견</p>
+							<p>7주 차에 감시를 세 겹으로 쌓으면서 &ldquo;VM이 통째로 죽으면 유일하게 살아남는&rdquo; 감시라고 적었던 바로 그 프로브입니다. 고장 난 것이 아니라 <b>조용히 드물어진</b> 것이라 어떤 경보도 울리지 않았습니다. 플랫폼은 예약 실행을 보장하지 않고, 줄어든 시기는 커밋이 없던 넉 달과 겹칩니다(인과는 확인하지 못했습니다).</p>
+							<p>저장소를 비워 둘수록 감시가 느슨해지는 구조였습니다. 운영 문서를 사실대로 고쳐 이 프로브를 보조 신호로 내리고, 감시가 실제로 돌고 있는지를 분기 점검 항목에 넣었습니다 — <b>감시를 감시하는 것은 결국 정기 점검</b>입니다.</p>
+						</div>
+					</article>
+
+					<article class="entry" id="log-1203">
+						<p class="entry-range">2026.12.03 <span class="commits">· 15 commits</span></p>
+						<h3>재가동 1일 차 — 기능보다 먼저, 상태를 재다</h3>
+						<p class="entry-lead">넉 달 만에 돌아와 처음 한 일은 새 기능이 아니라 점검이었습니다. 살아 있는지, 무엇이 밀렸는지, 감시는 여전히 보고 있는지를 확인하고 밀린 것부터 갚았습니다.</p>
+						<button class="more-btn" type="button" aria-expanded="false" aria-controls="log-1203-days">세부 기록 5건</button>
+						<ul class="days" id="log-1203-days">
+							<li><span class="d">보안</span><span class="t">Next.js를 포함한 프런트 · 파이썬 의존성 보안 패치 — 권고가 프런트 <b>56 → 10건(치명 0)</b>, 파이썬 <b>22 → 0건</b>으로 줄었습니다. CI 액션 버전도 함께 올렸습니다</span></li>
+							<li><span class="d">서버</span><span class="t">클라우드 이전 뒤 첫 OS 유지보수와 재부팅을 하고 절차를 스크립트로 남겼습니다. 복원 리허설도 다시 돌려, 최신 백업이 4초 만에 오류 없이 복원되고 행 수가 운영과 맞는 것을 확인했습니다</span></li>
+							<li><span class="d">감시</span><span class="t">외부 프로브가 드물어진 것을 실측으로 확인하고 운영 문서를 고쳤습니다 <span class="dim">— 믿고 있던 것과 실제로 돌던 것의 차이</span></span></li>
+							<li><span class="d">의존성</span><span class="t">Dependabot이 PostgreSQL 메이저 업그레이드를 제안하지 않게 했습니다 <span class="dim">— 데이터 디렉토리가 호환되지 않아 이미지만 올리면 운영 DB가 뜨지 않습니다</span></span></li>
+							<li><span class="d">시나리오</span><span class="t">브라우저 시나리오의 단언을 &ldquo;한 번 확인&rdquo;에서 <b>&ldquo;제한 시간까지 다시 확인&rdquo;</b>으로 바꿨습니다 — 아래 사건의 수정입니다</span></li>
+						</ul>
+						<div class="note">
+							<p class="note-label">이 날의 사건</p>
+							<p>보안 패치를 배포하자 자기 검사가 <b>73점 F</b>를 찍었습니다. 사유는 &ldquo;기대한 문구를 찾지 못했다&rdquo;. 그런데 같은 시각 조사 에이전트가 돌린 재검사는 97점으로 통과했습니다 — 서비스는 멀쩡했습니다.</p>
+							<p>계기는 패치로 올라간 프레임워크였습니다. 대시보드 문구가 페이지 로드 약 0.1초 <b>뒤에</b> 그려지게 바뀌었습니다. 결함은 그 전부터 내 쪽에 있었습니다 — 시나리오가 로드 직후 한 번만 보고 판정하고 있었습니다. 핵심 화면 시나리오가 <b>35~40% 확률로 거짓 실패</b>하는 상태였습니다. 단언이 제한 시간까지 0.1초 간격으로 다시 확인하도록 고친 뒤, 배포된 코드로 실제 시나리오를 20번 돌려 20번 통과를 확인했습니다(예전 방식은 20번 중 12번).</p>
+							<p>4주 차의 59점 F는 도구가 내 회귀를 잡은 사례였고, 이번은 <b>도구가 틀린</b> 사례입니다. 검사 도구의 거짓 실패는 한 번의 소음으로 끝나지 않습니다 — 다음 경보를 믿지 않게 만듭니다.</p>
+						</div>
+					</article>
+
+					<article class="entry" id="log-1204">
+						<p class="entry-range">2026.12.04 <span class="commits">· 36 commits</span></p>
+						<h3>재가동 2일 차 — 노이즈를 아는 회귀 판정</h3>
+						<p class="entry-lead">무인 기간의 정기 검사 490회는 코드가 한 줄도 바뀌지 않은 구간입니다. 그 안에서 나온 &ldquo;회귀&rdquo;는 전부 거짓 — 일부러는 만들 수 없는 <b>대조군</b>이 생겨 있었습니다.</p>
+						<button class="more-btn" type="button" aria-expanded="false" aria-controls="log-1204-days">세부 기록 7건</button>
+						<ul class="days" id="log-1204-days">
+							<li><span class="d">측정</span><span class="t">직전 검사와 비교하던 기존 규칙은 490회 중 <b>208회(42%)</b>에 회귀 감점을 주고 있었습니다. 흔들린 것은 웹 성능 점수 하나(82~99점) — 서비스가 아니라 측정이 흔들린 것입니다</span></li>
+							<li><span class="d">규칙</span><span class="t">판정 기준을 직전 검사에서 <b>평소 범위</b>로 바꿨습니다. 최근 7회의 중앙값이 평소 수준, 최근 28회에서 배운 흔들림의 폭이 허용폭입니다. 같은 490회에 새 규칙을 재생하면 거짓 회귀가 <b>208 → 18회(3.7%)</b>로 줄어듭니다. 무뎌진 것은 아닙니다 — 전체 검사 이력에서 기존 규칙이 한 항목 10점 이상 하락으로 본 17회는 새 규칙에서도 전부 회귀입니다</span></li>
+							<li><span class="d">저장</span><span class="t">판정은 점수를 계산할 때 한 번 내려 저장하고, 회귀 안정성 점수 · AI 진단 · 배포 요약 · 결과 화면이 그 저장값을 읽습니다 — 같은 검사를 두고 곳마다 말이 달라지지 않게. 화면에서 색을 쓰는 것은 &ldquo;평소 대비&rdquo; 한 줄뿐이고, 직전 대비는 색 없는 사실로 내렸습니다</span></li>
+							<li><span class="d">검증</span><span class="t">결정 문서의 수치는 운영 이력을 읽기 전용으로 재생해 구현과 대조했고, 한 건도 어긋나지 않았습니다. 배포 전에 손으로 계산해 둔 평소 수준과 허용폭이 배포 검사에 저장된 값과 일치하는 것으로 운영 동작까지 확인했습니다</span></li>
+							<li><span class="d">디스크</span><span class="t">오전 배포 중에 디스크 사용률이 <b>60% → 96%</b>까지 올랐습니다. 워커 이미지에서 브라우저 설치(1.33GB)가 소스 복사 뒤에 있어 코드 한 줄만 바뀌어도 다시 만들어졌고, 소유자만 바꾸는 마지막 한 줄이 1.29GB짜리 레이어를 하나 더 얹고 있었습니다. 순서를 바로잡아 캐시 없는 전체 빌드가 쓰는 디스크를 <b>17GB → 8.4GB</b>로 줄이고, 배포 스크립트가 빌드 전에 여유를 스스로 확인하게 했습니다</span></li>
+							<li><span class="d">이미지 CI</span><span class="t">운영과 같은 arm64에서 이미지를 실제로 빌드하고 띄워 보는 CI를 추가했습니다 — 실행 계정, 쓰기 권한, 브라우저 기동, 레이어 크기</span></li>
+							<li><span class="d">의존성</span><span class="t">밀린 의존성 PR 정리를 시작했습니다. CI 액션 2건은 최신 main에 맞춰 다시 검증한 뒤 병합했고, 파이썬 묶음은 아래 사건을 거쳐 고쳐 두었습니다</span></li>
+						</ul>
+						<div class="note">
+							<p class="note-label">이 날의 사건</p>
+							<p>밀려 있던 파이썬 의존성 묶음은 타입 표기 하나를 고치자 pytest도 E2E도 전부 초록이었습니다. 남은 빨간불은 바로 그날 만든 <b>이미지 CI 하나</b>였습니다. 첫 수정은 추측으로 했습니다 — 브라우저 설치 경로가 바뀐 것은 사실이었지만 빨간불은 그대로였습니다. 실패한 빌드의 출력 끝부분을 CI가 주석으로 남기도록 고치고 나서야 진짜 원인이 보였습니다. 새 버전의 브라우저 드라이버가 arm64에서 요구하는 시스템 라이브러리 하나가 이미지에 없었습니다.</p>
+							<p>테스트는 소스를 직접 실행할 뿐 이미지를 만들지 않습니다. 그대로 병합했다면 <b>다음 운영 배포에서 워커 이미지가 빌드되지 않았을</b> 것입니다. 추측으로 고치기 전에 실패 메시지부터 확보한다 — 순서를 거꾸로 밟고 배웠습니다.</p>
+							<p>그리고 새 판정 규칙은 운영 첫날에 첫 &ldquo;회귀&rdquo;를 찍었습니다. 디스크 작업의 배포 검사에서 웹 성능이 82점 — 평소 90점에서 허용폭 6.8점을 벗어났습니다. 기록에 남지 않는 방식으로 직접 네 번 다시 재니 90 · 88 · 92 · 90이었습니다. 의심되는 조건은 이미지를 통째로 새로 빌드한 지 3분 뒤에 쟀다는 것입니다(원인으로 확정하지는 못했습니다). 규칙은 정해진 대로 동작했고, 4주 차에 적은 &ldquo;측정기의 CPU&rdquo;와 같은 교훈을 다시 만났습니다 — 그래서 다음 단계는 의심스러운 회귀를 한 번 더 재서 확정하는 것입니다.</p>
+						</div>
+					</article>
+
+					<article class="entry" id="log-1205">
+						<p class="entry-range">2026.12.05 — 12.06 <span class="commits">· 0 commits</span></p>
+						<h3>관찰 이틀 — 지켜보는 동안에는 바꾸지 않는다</h3>
+						<p class="entry-lead">커밋이 없는 이틀입니다. 일부러 손대지 않았습니다. 새 회귀 판정이 정기 검사에서 어떻게 움직이는지 보는 동안에는 코드도, 측정에 쓰는 도구도 그대로 두어야 결과를 규칙의 것으로 읽을 수 있습니다.</p>
+						<button class="more-btn" type="button" aria-expanded="false" aria-controls="log-1205-days">세부 기록 3건</button>
+						<ul class="days" id="log-1205-days">
+							<li><span class="d">관찰</span><span class="t">새 규칙을 올린 4일부터 7일 오전까지 정기 검사 <b>12회</b> — 전부 A등급이고, 11회는 평소 범위, <b>회귀 표시는 1회</b>였습니다. 처음 정한 8회에서는 한 번도 나오지 않았고, 다음 배포가 하루 밀린 사이에 쌓인 4회에서 한 번 나왔습니다</span></li>
+							<li><span class="d">그 1회</span><span class="t">7일 새벽의 웹 성능 86점입니다. 평소 93점에 허용폭 6.4점이라 0.6점 차이로 회귀가 됐고, 여섯 시간 뒤 다음 검사는 95점이었습니다. 코드가 그대로인 구간이니 이것도 거짓 회귀입니다 <span class="dim">— 대조군에서 잰 3.7%가 실제로 한 번 나온 것이고, 12회라면 0~1회가 기대 범위였습니다</span></span></li>
+							<li><span class="d">미룬 것</span><span class="t">고쳐 둔 파이썬 의존성 묶음은 병합하지 않고 기다렸습니다 <span class="dim">— 측정에 쓰는 브라우저의 버전이 바뀌는 변경이라, 관찰 도중에 넣으면 규칙을 본 것인지 측정기를 본 것인지 가를 수 없습니다</span></span></li>
+						</ul>
+					</article>
+
+					<article class="entry" id="log-1207">
+						<p class="entry-range">2026.12.07 <span class="commits">· 4 commits</span></p>
+						<h3>재가동 5일 차 — 하루 세 번의 배포, 한 번에 하나씩</h3>
+						<p class="entry-lead">관찰이 끝나 미뤄 둔 것을 올린 날입니다. 세 번 배포했고 세 번 모두 따로 했습니다 — 한 번에 하나만 바꿔야 배포 직후 자기 검사의 판정을 그 변경의 것으로 읽을 수 있습니다. 세 번의 배포 검사는 97 · 98 · 98점, 모두 A등급이었습니다. 이 날 올린 수정의 커밋은 대부분 작성한 날인 4일 쪽에 세어져 있습니다.</p>
+						<button class="more-btn" type="button" aria-expanded="false" aria-controls="log-1207-days">세부 기록 5건</button>
+						<ul class="days" id="log-1207-days">
+							<li><span class="d">의존성</span><span class="t">4일에 고쳐 둔 파이썬 의존성 묶음(10종)을 병합해 배포했습니다. 파이썬 서비스 넷만 다시 만들고 웹은 건드리지 않아 5분 30초가 걸렸고, 배포된 코드로 핵심 화면 시나리오를 20번 돌려 20번 통과를 확인했습니다</span></li>
+							<li><span class="d">측정기</span><span class="t">이 묶음으로 검사에 쓰는 브라우저가 <b>148 → 159 버전</b>으로 바뀌었습니다. 점수의 수준이 움직일 수 있어 배포 전후에 기록에 남지 않는 방식으로 네 번씩 직접 쟀습니다 — 웹 성능 93 · 89 · 94 · 94에서 92 · 92 · 89 · 88로, 평균 2점쯤 낮습니다. 배포 검사 87점은 허용폭 안이라 회귀 표시가 붙지 않았고, 최근 7회의 중앙값인 평소 수준은 그 뒤 네 번째 검사에서 <b>93 → 91점</b>으로 옮겨 갔습니다 <span class="dim">— 네 번씩으로는 흔들림과 가를 수 없어, 수준이 정말 내려갔는지는 정기 검사가 더 쌓여야 압니다</span></span></li>
+							<li><span class="d">인증</span><span class="t">서비스 URL의 <b>호스트가 바뀌면 도메인 인증을 초기화</b>하고, 새 호스트에서 다시 인증할 때까지 검사가 나가지 않게 했습니다. 경로 · 스킴 · 포트만 바꾸면 인증은 그대로입니다. 저장하기 전에 화면이 먼저 경고하고, 이미 대기열에 들어간 검사는 워커가 실행 직전에 인증을 다시 확인해 취소합니다 — 아래 사건의 수정입니다</span></li>
+							<li><span class="d">감시</span><span class="t">웹만 보던 외부 업타임 모니터에 API 상태 주소를 더했습니다 <span class="dim">— 웹만 등록하면 API만 죽은 경우를 놓칩니다.</span> 더하자마자 벌어진 일은 아래에 적었습니다</span></li>
+							<li><span class="d">백업</span><span class="t">시크릿 묶음의 암호화 오프박스 백업을 새로 만들고, 방금 만든 파일이 실제로 풀리는지까지 확인했습니다 <span class="dim">— 7주 차에 적은 대로, 복원해 본 적 없는 백업은 백업이 아닙니다</span></span></li>
+						</ul>
+						<div class="note">
+							<p class="note-label">이 날의 사건</p>
+							<p>1주 차에 &ldquo;검증 없이는 정기 검사 금지&rdquo;를 초기 설계에 넣었다고 적었습니다. 재가동 점검에서 그 전제의 빈틈을 찾았습니다 — 인증이 호스트가 아니라 <b>프로젝트에</b> 붙어 있었습니다. 자기 사이트로 인증을 마친 뒤 서비스 URL만 다른 호스트로 바꾸면, 인증 표시는 남은 채 검사가 새 주소로 나가는 구조였습니다. 검사 기록을 조회해 그렇게 호스트를 옮긴 프로젝트가 한 건도 없다는 것도 확인했습니다.</p>
+							<p>한 줄짜리 수정으로 보였지만 경합이 숨어 있었습니다. 인증 확인은 대상 사이트에서 태그를 읽어 오는 동안 시간이 걸리고, 그 사이에 URL이 바뀌면 옛 주소에서 읽은 태그로 새 주소가 인증됩니다. URL 변경과 인증 확인이 같은 행의 잠금을 기다리게 하고, 태그를 읽어 온 뒤에도 URL이 그대로일 때만 인증하게 했습니다. 이 경합을 재현하는 것까지 테스트 48개가 이 수정에 붙었고, 운영에서는 커밋하지 않는 임시 행으로 규칙이 그대로 동작하는지 확인했습니다 — 실제 프로젝트의 주소는 건드리지 않았습니다.</p>
+							<p>같은 날, 새로 더한 API 모니터는 첫 화면부터 <b>Down</b>이었습니다. API는 멀쩡했습니다. 모니터는 본문 없이 헤더만 받는 HEAD 요청으로 묻는데, 상태 주소는 GET에만 답하고 HEAD에는 405를 돌려주고 있었습니다 — 쓰고 있는 프레임워크는 GET 경로에 HEAD를 자동으로 붙여 주지 않습니다. 같은 응답을 HEAD에도 주도록 고쳐 2분이 안 걸려 배포했고 모니터는 Up이 됐습니다. 12월 3일에 이어, 서비스는 멀쩡한데 감시가 실패를 말한 두 번째 사례입니다. 이번에도 원인은 내 쪽에 있었고, 감시를 단 그날 초록 불을 확인하려다 찾았습니다 — <b>정상일 때 초록을 본 적 없는 감시는 빨강도 믿을 수 없습니다.</b></p>
+						</div>
+					</article>
+
+					<section class="metrics-block" id="metrics" aria-labelledby="metrics-h">
+						<header class="log-head">
+							<h2 id="metrics-h">지표 추이</h2>
+							<p>각 시점의 커밋에서 직접 측정한 값입니다. 테스트는 pytest가 수집한 개수와 Vitest · E2E 테스트 수의 합입니다.</p>
+						</header>
+						<table class="metrics">
+							<thead><tr><th scope="col">시점</th><th scope="col">커밋</th><th scope="col">머지</th><th scope="col">테스트</th><th scope="col">마이그레이션</th><th scope="col">비고</th></tr></thead>
+							<tbody>
+								<tr><td>3주 차 (07.13)</td><td class="num" data-label="커밋">263</td><td class="num" data-label="머지">111</td><td class="num" data-label="테스트">460</td><td class="num" data-label="마이그레이션">31</td><td>최초 기획 완성, 검사 100/100</td></tr>
+								<tr><td>4주 차 (07.20)</td><td class="num" data-label="커밋">310</td><td class="num" data-label="머지">137</td><td class="num" data-label="테스트">511</td><td class="num" data-label="마이그레이션">32</td><td>Oracle Cloud 이전, 서버비 0원</td></tr>
+								<tr><td>5주 차 (07.24)</td><td class="num" data-label="커밋">338</td><td class="num" data-label="머지">147</td><td class="num" data-label="테스트">557</td><td class="num" data-label="마이그레이션">34</td><td>조사 에이전트 도그푸딩 통과</td></tr>
+								<tr><td>6주 차 (07.27)</td><td class="num" data-label="커밋">354</td><td class="num" data-label="머지">154</td><td class="num" data-label="테스트">578</td><td class="num" data-label="마이그레이션">35</td><td>게이트 통과, 자동 조사 승격</td></tr>
+								<tr><td>7주 차 (08.01)</td><td class="num" data-label="커밋">422</td><td class="num" data-label="머지">183</td><td class="num" data-label="테스트">774</td><td class="num" data-label="마이그레이션">38</td><td>쿠키 인증 전환, 5유형 실장애 검증</td></tr>
+								<tr><td>8주 차 (08.02)</td><td class="num" data-label="커밋">433</td><td class="num" data-label="머지">187</td><td class="num" data-label="테스트">778</td><td class="num" data-label="마이그레이션">38</td><td>판정 중심 리디자인, 자기 접근성 100</td></tr>
+								<tr><td>재가동 (12.04)</td><td class="num" data-label="커밋">479</td><td class="num" data-label="머지">199</td><td class="num" data-label="테스트">919</td><td class="num" data-label="마이그레이션">38</td><td>노이즈를 아는 회귀 판정, 배포 디스크 17 → 8.4GB</td></tr>
+								<tr><td>재가동 (12.07)</td><td class="num" data-label="커밋">494</td><td class="num" data-label="머지">204</td><td class="num" data-label="테스트">968</td><td class="num" data-label="마이그레이션">38</td><td>측정 브라우저 교체, 호스트 변경 시 인증 초기화</td></tr>
+							</tbody>
+						</table>
+						<ul class="next">
+						<li><span class="tag">NEXT</span><span>새 측정 브라우저의 수준 — 직접 잰 값은 평균 2점쯤 낮았습니다. 평소 수준이 어디에 자리 잡는지 정기 검사로 지켜봅니다</span></li>
+						<li><span class="tag">NEXT</span><span>재측정으로 확정 — 회귀가 의심되면 한 번 더 재서 측정 시점의 흔들림을 걸러내는 단계. 관찰에서 나온 거짓 회귀 1회가 바로 그 대상입니다</span></li>
+						<li><span class="tag">NEXT</span><span>의존성 PR 8건 — 주간 점검이 새로 올린 5건(파이썬 · JS 묶음, Node 26, LLM SDK 메이저)과 밀려 있는 메이저 3건(Redis 8 · ESLint 10 · TypeScript 7). 메이저는 하나씩 따로 검증합니다</span></li>
+						<li><span class="tag">HOLD</span><span>수익화 설계는 v1 완성 상태로 보류 — 플랜 · 결제 구조 · 4주 로드맵</span></li>
+						</ul>
+					</section>
+				</div>
+			</div>
+		</section>
+
+		<section class="sheet" id="contact" aria-labelledby="contact-h">
+			<div class="wrap">
+				<div class="sheet-head">
+					<h2 id="contact-h">연락</h2>
+				</div>
+				<div class="sheet-body">
+					<p class="say">이메일 한 통이면 충분합니다.</p>
+					<a class="mail" href="mailto:shyunsu3@gmail.com">shyunsu3@gmail.com</a>
+					<div class="elsewhere">
+						<p>코드와 서비스는 여기에</p>
+						<ul>
+							<li><a href="https://github.com/Shin-H-S" target="_blank" rel="noopener">github.com/Shin-H-S</a></li>
+							<li><a href="https://qaaimsync.com" target="_blank" rel="noopener">qaaimsync.com (AIM)</a></li>
+							<li><a href="resume.pdf" download="신현수_이력서.pdf">이력서 PDF 다운로드</a></li>
+						</ul>
 					</div>
 				</div>
-            </div>
-        </section>
-        <!--================End Devlog Banner Area =================-->
+			</div>
+		</section>
+	</main>
 
-        <!--================Devlog Timeline Area =================-->
-        <section class="latest_blog_area p_120 devlog_area">
-        	<div class="container">
-        		<div class="main_title">
-        			<h2>주차별 · 일자별 기록</h2>
-        			<p>커밋 수는 저장소 실측(작성일 기준)이고, 각 기록의 마지막 블록은 그 기간을 정의한 사건입니다. 8주 차까지는 주 단위로, 그 뒤는 날짜 단위로 적었습니다.</p>
-        		</div>
-        		<div class="timeline">
+	<footer class="foot">
+		<div class="wrap">
+			<p>AI 품질 모니터링 서비스 AIM(qaaimsync.com)을 만들고 운영합니다. 이 페이지의 모든 수치는 실측 기록입니다.</p>
+			<p>Copyright &copy;<span data-year>2026</span> All rights reserved</p>
+		</div>
+	</footer>
 
-        			<div class="timeline_item">
-        				<div class="devlog_range">2026.06.23 — 06.29 <span class="commits">· 78 commits</span></div>
-        				<h4>1주 차 — 기반과 첫 스캔</h4>
-        				<p>코드보다 기획 문서를 먼저 썼습니다. 제품 정의, 17단계 MVP 흐름, 완료 정의 15항목, 그리고 &ldquo;안 만들 것&rdquo;(K8s · 마이크로서비스 · 멀티리전)을 명문화한 것이 이후 모든 주의 속도를 만들었습니다.</p>
-        				<ul class="devlog_days">
-        					<li><span class="d">06.23–24</span><span class="t">모노레포 · Docker Compose · CI 골격, 사용자/프로젝트, JWT 인증과 소유권 검사</span></li>
-        					<li><span class="d">06.25</span><span class="t">HTML meta 태그 도메인 소유권 검증 <span class="dim">— 검증 없이는 정기 검사 금지, 악용 방지를 초기 설계에</span></span></li>
-        					<li><span class="d">06.26–27</span><span class="t">검사 상태 기계, 가용성 · SSL 스캔, Lighthouse 연동, 6카테고리 스코어링과 직전 비교의 뼈대</span></li>
-        					<li><span class="d">06.28–29</span><span class="t">Playwright 시나리오 8종 스텝, 실패 스크린샷 · 콘솔 · 네트워크 증거 자동 수집</span></li>
-        				</ul>
-        				<div class="devlog_incident">
-        					<div class="i_label">이 주의 결정</div>
-        					<p>SSRF 방어를 기능이 아니라 <b>제품 요구사항</b>으로 다뤘습니다. DNS 해석 IP 검증, 리다이렉트 재검증, 브라우저 아웃바운드 검증까지 3겹 — &ldquo;사용자 URL로 서버가 요청을 보내는&rdquo; 제품의 숙명이었습니다.</p>
-        				</div>
-        			</div>
-
-        			<div class="timeline_item">
-        				<div class="devlog_range">2026.06.30 — 07.06 <span class="commits">· 108 commits</span></div>
-        				<h4>2주 차 — 측정 위에 판단을 얹다</h4>
-        				<p>가장 커밋이 많았던 주입니다. AI 진단 리포트와 장애 감지 · 알림 파이프라인이 생겼습니다.</p>
-        				<ul class="devlog_days">
-        					<li><span class="d">06.30–07.01</span><span class="t">AI 진단 리포트 <span class="dim">— 결정론 리포트 + LLM 서술, 호출 실패 시 폴백으로 생성 자체는 절대 실패하지 않는 구조</span>, 장애 개폐와 알림</span></li>
-        					<li><span class="d">07.03–04</span><span class="t">알림 이메일 opt-in 전환, 리포트 생성기 추적, 기준점(베이스라인) 지정</span></li>
-        					<li><span class="d">07.05–06</span><span class="t">정기 검사 스케줄러, Lighthouse 개선 기회 Top 5, 운영 배포 준비</span></li>
-        				</ul>
-        				<div class="devlog_incident">
-        					<div class="i_label">이 주의 사건</div>
-        					<p>비동기 경합 — 시나리오 실행이 검사 본체보다 늦게 끝나면 점수 · 비교 · 리포트가 미완성 데이터로 굳는 문제가 있었습니다. 순서를 강제하는 대신 <b>&ldquo;늦게 온 결과가 재계산을 트리거&rdquo;하는 재수렴</b>으로 풀었습니다. 도착 순서와 무관하게 같은 결과로 수렴합니다.</p>
-        				</div>
-        			</div>
-
-        			<div class="timeline_item">
-        				<div class="devlog_range">2026.07.07 — 07.13 <span class="commits">· 89 commits</span></div>
-        				<h4>3주 차 — 실서비스, 그리고 최초 기획 완성</h4>
-        				<p>자체 도메인 HTTPS 운영 전환과 보안 스택, 그리고 마지막 스코어링 축까지. 7월 13일 하루에만 27커밋이었습니다.</p>
-        				<ul class="devlog_days">
-        					<li><span class="d">07.07–08</span><span class="t">점수 산출 근거 저장, HTTPS 전환, 알림 채널 결정 번복을 ADR로 기록</span></li>
-        					<li><span class="d">07.09–10</span><span class="t">배포 훅 토큰(해시만 저장 · 1회 노출), 배포 스크립트와 Discord 배포 요약 <span class="dim">— push부터 검사 · 알림까지 전자동 루프</span></span></li>
-        					<li><span class="d">07.12–13</span><span class="t">보안 4종(비밀번호 재설정 · rate limit · 토큰 폐기 · 시나리오 시크릿), 서비스 유형 프리셋, <b>회귀 안정성 — 최초 기획의 마지막 조각</b>, 3화면 UX 개편</span></li>
-        				</ul>
-        				<div class="devlog_incident">
-        					<div class="i_label">이 주의 사건</div>
-        					<p>비밀번호 재설정 직후 로그인이 401 — JWT <code>iat</code>(초 단위 절사)와 무효화 타임스탬프(마이크로초)의 정밀도 차이로 같은 1초 안에서 새 토큰이 무효 판정됐습니다. 테스트가 잡아낸 실버그였고, <b>서로 다른 시계를 비교할 땐 정밀도부터 맞춘다</b>는 교훈을 남겼습니다.</p>
-        				</div>
-        			</div>
-
-        			<div class="timeline_item">
-        				<div class="devlog_range">2026.07.14 — 07.20 <span class="commits">· 35 commits</span></div>
-        				<h4>4주 차 — 운영 성숙: 비용, 재해 대비, 무료 이전</h4>
-        				<p>커밋 수는 적지만 인프라가 가장 많이 움직인 주입니다.</p>
-        				<ul class="devlog_days">
-        					<li><span class="d">07.14</span><span class="t">빌드 캐시 68GB 발견 · 정리(디스크 76% → 19%), 배포 검사 워밍업, 이상 없는 정기 검사 LLM 생략(호출 ⅔ 절감), VM 다운사이징(<b>월 $140 → $49</b>), 리포트 문구 전면 한글화</span></li>
-        					<li><span class="d">07.15</span><span class="t">오프박스 백업 · 복원 리허설 · 런북, VM 자체 경보, 외부 uptime 모니터 <span class="dim">— 재해 대비 4종 완성</span></span></li>
-        					<li><span class="d">07.17</span><span class="t"><b>GCP → Oracle Cloud 무료 이전</b> — ARM 재빌드, DB 복원, DNS 컷오버. 런북이 그대로 실전 절차가 됐고 서버비가 0원이 됐습니다</span></li>
-        					<li><span class="d">07.18–19</span><span class="t">홈 리디자인, 브랜드 마크 확정, 다크모드 전면 적용</span></li>
-        					<li><span class="d">07.20</span><span class="t">문서 현행화, 콘솔 에러 감점화 <span class="dim">— &ldquo;점수는 후하게, 판정은 엄격하게&rdquo;의 무른 지점 보강</span></span></li>
-        				</ul>
-        				<div class="devlog_incident">
-        					<div class="i_label">이 주의 사건</div>
-        					<p>홈 리디자인 배포가 자기 검사에서 <b>59점 F</b>를 받았습니다 — 시나리오가 옛 로그인 URL을 보고 있었습니다. 게이트 → 장애 감지 → Discord 경보 → 수정 → 99점 복구까지, 도구가 자기 회귀를 잡은 첫 실전 사례였습니다.</p>
-        					<p>그리고 VM 다운사이징 후 Lighthouse 성능이 99 → 86으로 떨어졌는데, 서비스가 아니라 <b>측정기의 CPU</b>가 줄어든 것이었습니다. 절대값이 아니라 추이가 목적임을 재확인했습니다.</p>
-        				</div>
-        			</div>
-
-        			<div class="timeline_item">
-        				<div class="devlog_range">2026.07.21 — 07.24 <span class="commits">· 28 commits</span></div>
-        				<h4>5주 차 — 조사 에이전트</h4>
-        				<p>&ldquo;점수가 떨어졌다&rdquo;에서 <b>&ldquo;왜 떨어졌는지&rdquo;</b>로. 장애가 감지되면 에이전트가 자동으로 조사해 원인을 판정하고 Discord로 보고합니다. 평가셋 없이는 한 줄도 믿지 않는다는 원칙으로, 구현보다 평가 체계를 먼저 만들었습니다.</p>
-        				<ul class="devlog_days">
-        					<li><span class="d">1단계</span><span class="t">근본 원인 7유형 분류 체계, 평가셋 175건(유형당 25건, dev 91 / test 84 분리)과 채점기 — 실제 스캐너 의미론으로 재보정</span></li>
-        					<li><span class="d">2단계</span><span class="t">조사 루프 · 도구 상자 · 트레이스, 결정론 폴백과 신뢰도</span></li>
-        					<li><span class="d">3단계</span><span class="t">라우터 정책, 증거 카드 렌더러, LLM 판단 정책과 에스컬레이션</span></li>
-        					<li><span class="d">4단계</span><span class="t">운영 연결 — DB 도구 상자, 트레이스 저장, 장애 훅, 조사 API · 결과 카드 UI · Discord 요약</span></li>
-        				</ul>
-        				<div class="devlog_incident">
-        					<div class="i_label">이 주의 사건</div>
-        					<p>도그푸딩 통과 — 운영에 지연을 주입해 장애를 일으키자 에이전트가 자동 조사를 돌아 <code>server_slow</code>를 정확히 판정하고 Discord까지 보고했습니다. 그 과정에서 재현 판정 결함 2건을 스스로 드러내 수정했습니다. 남은 것은 나머지 원인 유형 도그푸딩과 게이트 승격입니다.</p>
-        				</div>
-        			</div>
-
-        			<div class="timeline_item">
-        				<div class="devlog_range">2026.07.26 — 07.27 <span class="commits">· 16 commits</span></div>
-        				<h4>6주 차 — 검증이 기능을 다시 만들다</h4>
-        				<p>에이전트를 자동 운영에 올려도 되는지 판정하는 주였습니다. 결과부터 말하면 통과했지만, 그 과정에서 <b>기능 하나가 통째로 새로 필요하다는 사실</b>이 드러났습니다.</p>
-        				<ul class="devlog_days">
-        					<li><span class="d">평가셋</span><span class="t">실전 사고 2건을 트레이스에서 그대로 케이스로 편입. 미뤄뒀던 원칙을 확정했습니다 — <b>실측 사고는 예외 없이 dev로</b>. 트레이스를 보고 코드를 고친 데이터라 test에 섞이면 최종 채점이 낙관 편향됩니다</span></li>
-        					<li><span class="d">실험대</span><span class="t">서비스에 실사용자가 생겨 운영을 함부로 깨뜨릴 수 없게 됐습니다. <b>고의로 망가뜨려도 되는 별도 대상</b>을 만들었습니다 — 독립 서브도메인에 정적 페이지를 띄우고, 파일 교체 한 줄로 정상 · UI 파손 · 폼 이사 상태를 오갑니다</span></li>
-        					<li><span class="d">판독기</span><span class="t">UI 파손과 시나리오 낡음을 가르는 신호를 새로 만들었습니다. <span class="dim">요소가 이사하면 그리로 가는 링크가 남고, 진짜 파손이면 아무것도 안 남는다</span> — 실패 시점 페이지의 내부 링크를 증거로 수집하고, 판정은 하지 않고 사실만 넘깁니다</span></li>
-        					<li><span class="d">게이트</span><span class="t">한 번도 쓰지 않은 test 83건을 <b>딱 한 번</b> 채점 — 정확도 100%, 위험 방향 오분류 0건, LLM 호출은 3분의 1로 제한(83건 $0.06), 폴백 0건. 네 기준 전부 통과해 자동 조사를 승격했습니다</span></li>
-        				</ul>
-        				<div class="devlog_incident">
-        					<div class="i_label">이 주의 사건</div>
-        					<p>실험대에서 폼을 다른 페이지로 옮기자 에이전트가 <b>&ldquo;실제 UI 파손&rdquo;이라고 확신 높게 오판</b>했습니다. 근거로 &ldquo;이동 흔적이 없다&rdquo;를 들었는데 — 운영에선 그 신호를 <b>애초에 수집한 적이 없었습니다.</b> 값 하나가 두 뜻을 지고 있었습니다. 평가셋에서 <code>None</code>은 &ldquo;찾아봤는데 없었다&rdquo;는 증거였고, 운영에선 &ldquo;찾아보지 않았다&rdquo;였는데, 화면에는 똑같이 &ldquo;흔적 없음&rdquo;으로 나갔습니다.</p>
-        					<p>없는 증거를 인용해 확신하는 것 — 이 도구가 처음부터 하지 않겠다고 못 박은 바로 그 일이었습니다. &ldquo;없음&rdquo;과 &ldquo;모름&rdquo;을 분리하고, 진짜 신호를 수집하는 판독기를 만들고 나서야 두 유형이 각각 맞게 판정됐습니다. <b>같은 실수를 저장 계층에서 한 번 더</b> 했습니다 — 빈 목록이 falsy라 &ldquo;없음&rdquo;이 다시 &ldquo;모름&rdquo;으로 뭉개졌습니다.</p>
-        					<p>합성 평가셋 100%가 증명하지 못한 것을 실험대가 이틀 만에 드러냈습니다. 그래서 승격 기록에는 점수와 함께 <b>이 수치가 무엇이 아닌지</b>도 적었습니다.</p>
-        				</div>
-        			</div>
-
-        			<div class="timeline_item">
-        				<div class="devlog_range">2026.07.28 — 08.01 <span class="commits">· 68 commits</span></div>
-        				<h4>7주 차 — 안전망 위에서 갈아엎고, 실험대가 또 결함을 잡다</h4>
-        				<p>인증 체계를 통째로 바꾸는 주였습니다. 순서가 핵심이었습니다 — <b>깨질 곳을 지켜볼 E2E를 먼저 깔고</b>, 그 위에서 갈아엎었습니다.</p>
-        				<ul class="devlog_days">
-        					<li><span class="d">세션</span><span class="t">액세스 토큰을 localStorage에서 httpOnly 쿠키 + double-submit CSRF로 전환 — XSS 토큰 탈취 표면을 원천 제거. 활동 중인 세션은 서버가 응답에 쿠키를 다시 실어 조용히 연장합니다(sliding session). 미리 깔아 둔 Playwright E2E가 심판 역할을 실제로 했습니다</span></li>
-        					<li><span class="d">감시</span><span class="t">감시를 세 겹으로 — 서비스 메트릭 경보(큐 정체 · <b>스케줄러 심장박동</b> · 인시던트), VM 헬스, 그리고 VM이 통째로 죽으면 유일하게 살아남는 GitHub Actions 외부 프로브. 심장박동은 &ldquo;아무 일도 안 일어나는 형태의 장애&rdquo;를 잡기 위한 것입니다</span></li>
-        					<li><span class="d">백업</span><span class="t">복원 리허설을 원커맨드 · 자동 판정으로 만들어 실백업으로 합격 확인, 주간 부트 볼륨 백업과 시크릿 번들 암호화 오프박스까지 — <span class="dim">복원해 본 적 없는 백업은 백업이 아니다</span></span></li>
-        					<li><span class="d">에이전트</span><span class="t">실패 스크린샷을 판별 호출에 vision 증거로 동봉(별도 전처리 호출 없이 — 예산 계측이 공짜가 되는 설계), ssl 전용 실험대를 만들어 <b>5개 유형 전부를 실제 장애로 정판정 검증 완료</b></span></li>
-        				</ul>
-        				<div class="devlog_incident">
-        					<div class="i_label">이 주의 사건</div>
-        					<p>6주 차에 &ldquo;SSL 무효는 운영에서 위조할 수 없다&rdquo;고 한계로 적어 두었습니다. 그 한계를 지우려고 인증서를 고의로 깨뜨리는 실험대를 만들었는데 — 첫 가동에서 에이전트가 <b>&ldquo;서비스 다운&rdquo;이라고 오판</b>했습니다.</p>
-        					<p>파 보니 에이전트는 무죄였습니다. 인증서가 깨지면 가용성 요청 자체가 TLS에서 실패하는데, 검사 파이프라인이 <b>&ldquo;가용성 통과 시에만 SSL 검사&rdquo;</b>로 짜여 있었습니다. SSL 검사가 존재하는 이유인 바로 그 상황에서 SSL 검사가 실행되지 않는 구조 — 증거가 비니 규칙은 정확하게 틀린 결론을 냈습니다. 게이트를 걷어내고 &ldquo;확인 불가(다운)&rdquo;와 &ldquo;무효(인증서 문제)&rdquo;를 구분하게 고치자 정판정이 나왔습니다.</p>
-        					<p>합성 평가셋이 못 잡는 결함을 실험대가 잡은 두 번째 사례입니다. 평가셋의 SSL 케이스는 &ldquo;증거가 기록돼 있다&rdquo;를 전제하고 있었고, 그 전제 자체가 틀려 있었습니다.</p>
-        				</div>
-        			</div>
-
-        			<div class="timeline_item">
-        				<div class="devlog_range">2026.08.02 <span class="commits">· 11 commits</span></div>
-        				<h4>8주 차 — 하루의 리디자인, 채점자는 제품 자신</h4>
-        				<p>기능 완성기가 끝나 화면에 투자한 날입니다. 아침에 기획을 쓰고, 세 단계로 나눠 저녁까지 전부 운영에 올렸습니다. 정의는 한 문장 — <b>&ldquo;측정 보고서를 판정 관제판으로&rdquo;</b>. 색을 바꾸는 게 아니라 정보 위계를 다시 세우는 일이었습니다.</p>
-        				<ul class="devlog_days">
-        					<li><span class="d">판정</span><span class="t">모든 화면의 첫 블록이 &ldquo;배포해도 되는가&rdquo;에 답하게 — 결과 화면 판정 헤더(에이전트 결론 병합), AI 진단의 <b>결론 · 원인 · 조치 3단 구조화</b>. 스키마는 안 바꾸고 요약의 서식만 계약으로 만들어, 운영 LLM이 그 서식을 정확히 따르는 것까지 실검증했습니다</span></li>
-        					<li><span class="d">관제판</span><span class="t">대시보드의 통계 4장(평시 0의 나열)을 <b>&ldquo;지금 조치 필요&rdquo;</b> 스트립으로 — 인시던트 · 검사 실패 · 인증 대기가 심각도순으로 뜨고 각 칩이 해당 화면으로 직행합니다. 비활성 &ldquo;검증 필요&rdquo; 버튼 같은 막다른 길은 전부 다음 행동으로 교체</span></li>
-        					<li><span class="d">타임라인</span><span class="t">인시던트를 알림 목록이 아니라 <b>생애</b>로 — 발생 → 에이전트 조사(원인 · 조치) → 해소가 한 카드에서 완결되고, 조사 피드백을 이 화면으로 승격해 평가 루프의 입력이 흐르게 했습니다</span></li>
-        					<li><span class="d">검증</span><span class="t">미리 깔아 둔 E2E가 세 단계 내내 심판을 섰고, 각 배포의 합격 판정은 배포 훅이 트리거하는 자기 검사가 내렸습니다</span></li>
-        				</ul>
-        				<div class="devlog_incident">
-        					<div class="i_label">이 주의 사건</div>
-        					<p>리디자인의 정량 목표를 &ldquo;접근성 96점 이상&rdquo;으로 걸었습니다. 접근성을 채점해 주는 서비스가 자기 접근성 93점인 것은 서사의 구멍이었으니까요. 감점 사유는 어디서 얻었나 — <b>AIM이 AIM을 검사한 Lighthouse 원본</b>에서 꺼냈습니다.</p>
-        					<p>대비가 모자란 버튼과 어긋난 제목 순서를 고치고 배포하면, 배포 훅이 자기 검사를 돌리고, 그 점수가 수선의 합격 여부를 판정합니다. 이 루프를 두 바퀴 돌아 <b>93 → 95 → 100</b>. 목표는 96이었는데 만점이 나왔습니다. 제품이 자기 자신의 리디자인을 채점한 셈입니다.</p>
-        				</div>
-        			</div>
-
-        			<div class="timeline_item">
-        				<div class="devlog_range">2026.08.03 <span class="commits">· 6 commits</span></div>
-        				<h4>8주 차, 밤을 넘겨 — 마지막 보안 층과 경보의 범위</h4>
-        				<p>리디자인을 올린 날 밤을 넘겨, 지난 기록 끝에 NEXT로 적어 둔 두 가지를 마저 닫았습니다.</p>
-        				<ul class="devlog_days">
-        					<li><span class="d">CSP</span><span class="t">인라인 스크립트 실행을 막는 <b>nonce 기반 CSP</b>로 전환해 unsafe-inline을 걷어냈습니다. 정책은 요청마다 nonce를 만드는 미들웨어 한 곳에서만 내보냅니다 <span class="dim">— 프록시에서도 정책을 내보내면 둘의 교집합이 적용돼 nonce가 무력해집니다</span></span></li>
-        					<li><span class="d">경보</span><span class="t">운영자 경보를 내가 운영하는 프로젝트로 한정하고, 울리는 조건을 &ldquo;열린 장애가 있다&rdquo;에서 <b>&ldquo;건수가 늘었다&rdquo;</b>로 바꿨습니다 <span class="dim">— 다른 사용자의 장애가 열려 있는 동안 새 장애 알림이 붙들리던 문제</span></span></li>
-        					<li><span class="d">판독</span><span class="t">실험대의 UI 파손 실험에서 에이전트가 실패 스크린샷 속 에러 배너의 문구를 읽어 그대로 인용했습니다 — 스크린샷을 증거로 쓰는 경로까지 실제 장애로 확인</span></li>
-        					<li><span class="d">의존성</span><span class="t">Dependabot 주간 점검 도입 — 마이너 · 패치는 묶음 PR로. 켜자마자 첫 제안들이 올라왔고, 그중 CI 액션 세 건은 넉 달 뒤 재가동 날에야 병합됩니다 <span class="dim">— 이 날 커밋 6건 중 3건이 그 제안입니다</span></span></li>
-        				</ul>
-        			</div>
-
-        			<div class="timeline_item">
-        				<div class="devlog_range">2026.08.04 — 12.02 <span class="commits">· 0 commits</span></div>
-        				<h4>무인 운영 넉 달 — 손대지 않은 서비스가 남긴 것</h4>
-        				<p>커밋이 한 줄도 없던 넉 달입니다. 그동안에도 서비스는 6시간마다 자기 자신을 검사했습니다. 돌아와서 가장 먼저, 그 기간을 기억이 아니라 실측으로 다시 읽었습니다.</p>
-        				<ul class="devlog_days">
-        					<li><span class="d">버틴 것</span><span class="t">재가동 직전까지 정기 검사 <b>490회 전부 완료, 전부 A등급</b>. 가용성 실패 0회, 검사 간격은 한 번도 6시간 1분을 넘지 않았습니다</span></li>
-        					<li><span class="d">쌓인 것</span><span class="t">보안 권고가 프런트 56건 · 파이썬 22건, 그리고 병합하지 못한 채 쌓인 의존성 PR들</span></li>
-        					<li><span class="d">약해진 것</span><span class="t">VM 밖에서 서비스를 지켜보던 GitHub Actions 프로브 — 15분 간격(하루 96회)으로 건 예약 실행이 8월에는 하루 22회, 12월 초에는 <b>하루 1회</b>까지 줄어 있었습니다</span></li>
-        				</ul>
-        				<div class="devlog_incident">
-        					<div class="i_label">이 기간의 발견</div>
-        					<p>7주 차에 감시를 세 겹으로 쌓으면서 &ldquo;VM이 통째로 죽으면 유일하게 살아남는&rdquo; 감시라고 적었던 바로 그 프로브입니다. 고장 난 것이 아니라 <b>조용히 드물어진</b> 것이라 어떤 경보도 울리지 않았습니다. 플랫폼은 예약 실행을 보장하지 않고, 줄어든 시기는 커밋이 없던 넉 달과 겹칩니다(인과는 확인하지 못했습니다).</p>
-        					<p>저장소를 비워 둘수록 감시가 느슨해지는 구조였습니다. 운영 문서를 사실대로 고쳐 이 프로브를 보조 신호로 내리고, 감시가 실제로 돌고 있는지를 분기 점검 항목에 넣었습니다 — <b>감시를 감시하는 것은 결국 정기 점검</b>입니다.</p>
-        				</div>
-        			</div>
-
-        			<div class="timeline_item">
-        				<div class="devlog_range">2026.12.03 <span class="commits">· 15 commits</span></div>
-        				<h4>재가동 1일 차 — 기능보다 먼저, 상태를 재다</h4>
-        				<p>넉 달 만에 돌아와 처음 한 일은 새 기능이 아니라 점검이었습니다. 살아 있는지, 무엇이 밀렸는지, 감시는 여전히 보고 있는지를 확인하고 밀린 것부터 갚았습니다.</p>
-        				<ul class="devlog_days">
-        					<li><span class="d">보안</span><span class="t">Next.js를 포함한 프런트 · 파이썬 의존성 보안 패치 — 권고가 프런트 <b>56 → 10건(치명 0)</b>, 파이썬 <b>22 → 0건</b>으로 줄었습니다. CI 액션 버전도 함께 올렸습니다</span></li>
-        					<li><span class="d">서버</span><span class="t">클라우드 이전 뒤 첫 OS 유지보수와 재부팅을 하고 절차를 스크립트로 남겼습니다. 복원 리허설도 다시 돌려, 최신 백업이 4초 만에 오류 없이 복원되고 행 수가 운영과 맞는 것을 확인했습니다</span></li>
-        					<li><span class="d">감시</span><span class="t">외부 프로브가 드물어진 것을 실측으로 확인하고 운영 문서를 고쳤습니다 <span class="dim">— 믿고 있던 것과 실제로 돌던 것의 차이</span></span></li>
-        					<li><span class="d">의존성</span><span class="t">Dependabot이 PostgreSQL 메이저 업그레이드를 제안하지 않게 했습니다 <span class="dim">— 데이터 디렉토리가 호환되지 않아 이미지만 올리면 운영 DB가 뜨지 않습니다</span></span></li>
-        					<li><span class="d">시나리오</span><span class="t">브라우저 시나리오의 단언을 &ldquo;한 번 확인&rdquo;에서 <b>&ldquo;제한 시간까지 다시 확인&rdquo;</b>으로 바꿨습니다 — 아래 사건의 수정입니다</span></li>
-        				</ul>
-        				<div class="devlog_incident">
-        					<div class="i_label">이 날의 사건</div>
-        					<p>보안 패치를 배포하자 자기 검사가 <b>73점 F</b>를 찍었습니다. 사유는 &ldquo;기대한 문구를 찾지 못했다&rdquo;. 그런데 같은 시각 조사 에이전트가 돌린 재검사는 97점으로 통과했습니다 — 서비스는 멀쩡했습니다.</p>
-        					<p>계기는 패치로 올라간 프레임워크였습니다. 대시보드 문구가 페이지 로드 약 0.1초 <b>뒤에</b> 그려지게 바뀌었습니다. 결함은 그 전부터 내 쪽에 있었습니다 — 시나리오가 로드 직후 한 번만 보고 판정하고 있었습니다. 핵심 화면 시나리오가 <b>35~40% 확률로 거짓 실패</b>하는 상태였습니다. 단언이 제한 시간까지 0.1초 간격으로 다시 확인하도록 고친 뒤, 배포된 코드로 실제 시나리오를 20번 돌려 20번 통과를 확인했습니다(예전 방식은 20번 중 12번).</p>
-        					<p>4주 차의 59점 F는 도구가 내 회귀를 잡은 사례였고, 이번은 <b>도구가 틀린</b> 사례입니다. 검사 도구의 거짓 실패는 한 번의 소음으로 끝나지 않습니다 — 다음 경보를 믿지 않게 만듭니다.</p>
-        				</div>
-        			</div>
-
-        			<div class="timeline_item">
-        				<div class="devlog_range">2026.12.04 <span class="commits">· 36 commits</span></div>
-        				<h4>재가동 2일 차 — 노이즈를 아는 회귀 판정</h4>
-        				<p>무인 기간의 정기 검사 490회는 코드가 한 줄도 바뀌지 않은 구간입니다. 그 안에서 나온 &ldquo;회귀&rdquo;는 전부 거짓 — 일부러는 만들 수 없는 <b>대조군</b>이 생겨 있었습니다.</p>
-        				<ul class="devlog_days">
-        					<li><span class="d">측정</span><span class="t">직전 검사와 비교하던 기존 규칙은 490회 중 <b>208회(42%)</b>에 회귀 감점을 주고 있었습니다. 흔들린 것은 웹 성능 점수 하나(82~99점) — 서비스가 아니라 측정이 흔들린 것입니다</span></li>
-        					<li><span class="d">규칙</span><span class="t">판정 기준을 직전 검사에서 <b>평소 범위</b>로 바꿨습니다. 최근 7회의 중앙값이 평소 수준, 최근 28회에서 배운 흔들림의 폭이 허용폭입니다. 같은 490회에 새 규칙을 재생하면 거짓 회귀가 <b>208 → 18회(3.7%)</b>로 줄어듭니다. 무뎌진 것은 아닙니다 — 전체 검사 이력에서 기존 규칙이 한 항목 10점 이상 하락으로 본 17회는 새 규칙에서도 전부 회귀입니다</span></li>
-        					<li><span class="d">저장</span><span class="t">판정은 점수를 계산할 때 한 번 내려 저장하고, 회귀 안정성 점수 · AI 진단 · 배포 요약 · 결과 화면이 그 저장값을 읽습니다 — 같은 검사를 두고 곳마다 말이 달라지지 않게. 화면에서 색을 쓰는 것은 &ldquo;평소 대비&rdquo; 한 줄뿐이고, 직전 대비는 색 없는 사실로 내렸습니다</span></li>
-        					<li><span class="d">검증</span><span class="t">결정 문서의 수치는 운영 이력을 읽기 전용으로 재생해 구현과 대조했고, 한 건도 어긋나지 않았습니다. 배포 전에 손으로 계산해 둔 평소 수준과 허용폭이 배포 검사에 저장된 값과 일치하는 것으로 운영 동작까지 확인했습니다</span></li>
-        					<li><span class="d">디스크</span><span class="t">오전 배포 중에 디스크 사용률이 <b>60% → 96%</b>까지 올랐습니다. 워커 이미지에서 브라우저 설치(1.33GB)가 소스 복사 뒤에 있어 코드 한 줄만 바뀌어도 다시 만들어졌고, 소유자만 바꾸는 마지막 한 줄이 1.29GB짜리 레이어를 하나 더 얹고 있었습니다. 순서를 바로잡아 캐시 없는 전체 빌드가 쓰는 디스크를 <b>17GB → 8.4GB</b>로 줄이고, 배포 스크립트가 빌드 전에 여유를 스스로 확인하게 했습니다</span></li>
-        					<li><span class="d">이미지 CI</span><span class="t">운영과 같은 arm64에서 이미지를 실제로 빌드하고 띄워 보는 CI를 추가했습니다 — 실행 계정, 쓰기 권한, 브라우저 기동, 레이어 크기</span></li>
-        					<li><span class="d">의존성</span><span class="t">밀린 의존성 PR 정리를 시작했습니다. CI 액션 2건은 최신 main에 맞춰 다시 검증한 뒤 병합했고, 파이썬 묶음은 아래 사건을 거쳐 고쳐 두었습니다</span></li>
-        				</ul>
-        				<div class="devlog_incident">
-        					<div class="i_label">이 날의 사건</div>
-        					<p>밀려 있던 파이썬 의존성 묶음은 타입 표기 하나를 고치자 pytest도 E2E도 전부 초록이었습니다. 남은 빨간불은 바로 그날 만든 <b>이미지 CI 하나</b>였습니다. 첫 수정은 추측으로 했습니다 — 브라우저 설치 경로가 바뀐 것은 사실이었지만 빨간불은 그대로였습니다. 실패한 빌드의 출력 끝부분을 CI가 주석으로 남기도록 고치고 나서야 진짜 원인이 보였습니다. 새 버전의 브라우저 드라이버가 arm64에서 요구하는 시스템 라이브러리 하나가 이미지에 없었습니다.</p>
-        					<p>테스트는 소스를 직접 실행할 뿐 이미지를 만들지 않습니다. 그대로 병합했다면 <b>다음 운영 배포에서 워커 이미지가 빌드되지 않았을</b> 것입니다. 추측으로 고치기 전에 실패 메시지부터 확보한다 — 순서를 거꾸로 밟고 배웠습니다.</p>
-        					<p>그리고 새 판정 규칙은 운영 첫날에 첫 &ldquo;회귀&rdquo;를 찍었습니다. 디스크 작업의 배포 검사에서 웹 성능이 82점 — 평소 90점에서 허용폭 6.8점을 벗어났습니다. 기록에 남지 않는 방식으로 직접 네 번 다시 재니 90 · 88 · 92 · 90이었습니다. 의심되는 조건은 이미지를 통째로 새로 빌드한 지 3분 뒤에 쟀다는 것입니다(원인으로 확정하지는 못했습니다). 규칙은 정해진 대로 동작했고, 4주 차에 적은 &ldquo;측정기의 CPU&rdquo;와 같은 교훈을 다시 만났습니다 — 그래서 다음 단계는 의심스러운 회귀를 한 번 더 재서 확정하는 것입니다.</p>
-        				</div>
-        			</div>
-
-        			<div class="timeline_item">
-        				<div class="devlog_range">2026.12.05 — 12.06 <span class="commits">· 0 commits</span></div>
-        				<h4>관찰 이틀 — 지켜보는 동안에는 바꾸지 않는다</h4>
-        				<p>커밋이 없는 이틀입니다. 일부러 손대지 않았습니다. 새 회귀 판정이 정기 검사에서 어떻게 움직이는지 보는 동안에는 코드도, 측정에 쓰는 도구도 그대로 두어야 결과를 규칙의 것으로 읽을 수 있습니다.</p>
-        				<ul class="devlog_days">
-        					<li><span class="d">관찰</span><span class="t">새 규칙을 올린 4일부터 7일 오전까지 정기 검사 <b>12회</b> — 전부 A등급이고, 11회는 평소 범위, <b>회귀 표시는 1회</b>였습니다. 처음 정한 8회에서는 한 번도 나오지 않았고, 다음 배포가 하루 밀린 사이에 쌓인 4회에서 한 번 나왔습니다</span></li>
-        					<li><span class="d">그 1회</span><span class="t">7일 새벽의 웹 성능 86점입니다. 평소 93점에 허용폭 6.4점이라 0.6점 차이로 회귀가 됐고, 여섯 시간 뒤 다음 검사는 95점이었습니다. 코드가 그대로인 구간이니 이것도 거짓 회귀입니다 <span class="dim">— 대조군에서 잰 3.7%가 실제로 한 번 나온 것이고, 12회라면 0~1회가 기대 범위였습니다</span></span></li>
-        					<li><span class="d">미룬 것</span><span class="t">고쳐 둔 파이썬 의존성 묶음은 병합하지 않고 기다렸습니다 <span class="dim">— 측정에 쓰는 브라우저의 버전이 바뀌는 변경이라, 관찰 도중에 넣으면 규칙을 본 것인지 측정기를 본 것인지 가를 수 없습니다</span></span></li>
-        				</ul>
-        			</div>
-
-        			<div class="timeline_item">
-        				<div class="devlog_range">2026.12.07 <span class="commits">· 4 commits</span></div>
-        				<h4>재가동 5일 차 — 하루 세 번의 배포, 한 번에 하나씩</h4>
-        				<p>관찰이 끝나 미뤄 둔 것을 올린 날입니다. 세 번 배포했고 세 번 모두 따로 했습니다 — 한 번에 하나만 바꿔야 배포 직후 자기 검사의 판정을 그 변경의 것으로 읽을 수 있습니다. 세 번의 배포 검사는 97 · 98 · 98점, 모두 A등급이었습니다. 이 날 올린 수정의 커밋은 대부분 작성한 날인 4일 쪽에 세어져 있습니다.</p>
-        				<ul class="devlog_days">
-        					<li><span class="d">의존성</span><span class="t">4일에 고쳐 둔 파이썬 의존성 묶음(10종)을 병합해 배포했습니다. 파이썬 서비스 넷만 다시 만들고 웹은 건드리지 않아 5분 30초가 걸렸고, 배포된 코드로 핵심 화면 시나리오를 20번 돌려 20번 통과를 확인했습니다</span></li>
-        					<li><span class="d">측정기</span><span class="t">이 묶음으로 검사에 쓰는 브라우저가 <b>148 → 159 버전</b>으로 바뀌었습니다. 점수의 수준이 움직일 수 있어 배포 전후에 기록에 남지 않는 방식으로 네 번씩 직접 쟀습니다 — 웹 성능 93 · 89 · 94 · 94에서 92 · 92 · 89 · 88로, 평균 2점쯤 낮습니다. 배포 검사 87점은 허용폭 안이라 회귀 표시가 붙지 않았고, 최근 7회의 중앙값인 평소 수준은 그 뒤 네 번째 검사에서 <b>93 → 91점</b>으로 옮겨 갔습니다 <span class="dim">— 네 번씩으로는 흔들림과 가를 수 없어, 수준이 정말 내려갔는지는 정기 검사가 더 쌓여야 압니다</span></span></li>
-        					<li><span class="d">인증</span><span class="t">서비스 URL의 <b>호스트가 바뀌면 도메인 인증을 초기화</b>하고, 새 호스트에서 다시 인증할 때까지 검사가 나가지 않게 했습니다. 경로 · 스킴 · 포트만 바꾸면 인증은 그대로입니다. 저장하기 전에 화면이 먼저 경고하고, 이미 대기열에 들어간 검사는 워커가 실행 직전에 인증을 다시 확인해 취소합니다 — 아래 사건의 수정입니다</span></li>
-        					<li><span class="d">감시</span><span class="t">웹만 보던 외부 업타임 모니터에 API 상태 주소를 더했습니다 <span class="dim">— 웹만 등록하면 API만 죽은 경우를 놓칩니다.</span> 더하자마자 벌어진 일은 아래에 적었습니다</span></li>
-        					<li><span class="d">백업</span><span class="t">시크릿 묶음의 암호화 오프박스 백업을 새로 만들고, 방금 만든 파일이 실제로 풀리는지까지 확인했습니다 <span class="dim">— 7주 차에 적은 대로, 복원해 본 적 없는 백업은 백업이 아닙니다</span></span></li>
-        				</ul>
-        				<div class="devlog_incident">
-        					<div class="i_label">이 날의 사건</div>
-        					<p>1주 차에 &ldquo;검증 없이는 정기 검사 금지&rdquo;를 초기 설계에 넣었다고 적었습니다. 재가동 점검에서 그 전제의 빈틈을 찾았습니다 — 인증이 호스트가 아니라 <b>프로젝트에</b> 붙어 있었습니다. 자기 사이트로 인증을 마친 뒤 서비스 URL만 다른 호스트로 바꾸면, 인증 표시는 남은 채 검사가 새 주소로 나가는 구조였습니다. 검사 기록을 조회해 그렇게 호스트를 옮긴 프로젝트가 한 건도 없다는 것도 확인했습니다.</p>
-        					<p>한 줄짜리 수정으로 보였지만 경합이 숨어 있었습니다. 인증 확인은 대상 사이트에서 태그를 읽어 오는 동안 시간이 걸리고, 그 사이에 URL이 바뀌면 옛 주소에서 읽은 태그로 새 주소가 인증됩니다. URL 변경과 인증 확인이 같은 행의 잠금을 기다리게 하고, 태그를 읽어 온 뒤에도 URL이 그대로일 때만 인증하게 했습니다. 이 경합을 재현하는 것까지 테스트 48개가 이 수정에 붙었고, 운영에서는 커밋하지 않는 임시 행으로 규칙이 그대로 동작하는지 확인했습니다 — 실제 프로젝트의 주소는 건드리지 않았습니다.</p>
-        					<p>같은 날, 새로 더한 API 모니터는 첫 화면부터 <b>Down</b>이었습니다. API는 멀쩡했습니다. 모니터는 본문 없이 헤더만 받는 HEAD 요청으로 묻는데, 상태 주소는 GET에만 답하고 HEAD에는 405를 돌려주고 있었습니다 — 쓰고 있는 프레임워크는 GET 경로에 HEAD를 자동으로 붙여 주지 않습니다. 같은 응답을 HEAD에도 주도록 고쳐 2분이 안 걸려 배포했고 모니터는 Up이 됐습니다. 12월 3일에 이어, 서비스는 멀쩡한데 감시가 실패를 말한 두 번째 사례입니다. 이번에도 원인은 내 쪽에 있었고, 감시를 단 그날 초록 불을 확인하려다 찾았습니다 — <b>정상일 때 초록을 본 적 없는 감시는 빨강도 믿을 수 없습니다.</b></p>
-        				</div>
-        			</div>
-
-        		</div>
-        	</div>
-        </section>
-        <!--================End Devlog Timeline Area =================-->
-
-        <!--================Devlog Metrics Area =================-->
-        <section class="welcome_area p_120 devlog_area">
-        	<div class="container">
-        		<div class="main_title">
-        			<h2>지표 추이</h2>
-        			<p>각 시점의 커밋에서 직접 측정한 값입니다. 테스트는 pytest가 수집한 개수와 Vitest · E2E 테스트 수의 합입니다.</p>
-        		</div>
-        		<div class="devlog_table_wrap">
-        			<table class="devlog_table">
-        				<thead>
-        					<tr><th>시점</th><th>커밋</th><th>머지</th><th>테스트</th><th>마이그레이션</th><th>비고</th></tr>
-        				</thead>
-        				<tbody>
-        					<tr><td>3주 차 (07.13)</td><td class="num">263</td><td class="num">111</td><td class="num">460</td><td class="num">31</td><td>최초 기획 완성, 검사 100/100</td></tr>
-        					<tr><td>4주 차 (07.20)</td><td class="num">310</td><td class="num">137</td><td class="num">511</td><td class="num">32</td><td>Oracle Cloud 이전, 서버비 0원</td></tr>
-        					<tr><td>5주 차 (07.24)</td><td class="num">338</td><td class="num">147</td><td class="num">557</td><td class="num">34</td><td>조사 에이전트 도그푸딩 통과</td></tr>
-        					<tr><td>6주 차 (07.27)</td><td class="num">354</td><td class="num">154</td><td class="num">578</td><td class="num">35</td><td>게이트 통과, 자동 조사 승격</td></tr>
-        					<tr><td>7주 차 (08.01)</td><td class="num">422</td><td class="num">183</td><td class="num">774</td><td class="num">38</td><td>쿠키 인증 전환, 5유형 실장애 검증</td></tr>
-        					<tr><td>8주 차 (08.02)</td><td class="num">433</td><td class="num">187</td><td class="num">778</td><td class="num">38</td><td>판정 중심 리디자인, 자기 접근성 100</td></tr>
-        					<tr><td>재가동 (12.04)</td><td class="num">479</td><td class="num">199</td><td class="num">919</td><td class="num">38</td><td>노이즈를 아는 회귀 판정, 배포 디스크 17 → 8.4GB</td></tr>
-        					<tr><td>재가동 (12.07)</td><td class="num">494</td><td class="num">204</td><td class="num">968</td><td class="num">38</td><td>측정 브라우저 교체, 호스트 변경 시 인증 초기화</td></tr>
-        				</tbody>
-        			</table>
-        		</div>
-        		<ul class="devlog_next">
-        			<li><span class="tag">NEXT</span>새 측정 브라우저의 수준 — 직접 잰 값은 평균 2점쯤 낮았습니다. 평소 수준이 어디에 자리 잡는지 정기 검사로 지켜봅니다</li>
-        			<li><span class="tag">NEXT</span>재측정으로 확정 — 회귀가 의심되면 한 번 더 재서 측정 시점의 흔들림을 걸러내는 단계. 관찰에서 나온 거짓 회귀 1회가 바로 그 대상입니다</li>
-        			<li><span class="tag">NEXT</span>의존성 PR 8건 — 주간 점검이 새로 올린 5건(파이썬 · JS 묶음, Node 26, LLM SDK 메이저)과 밀려 있는 메이저 3건(Redis 8 · ESLint 10 · TypeScript 7). 메이저는 하나씩 따로 검증합니다</li>
-        			<li><span class="tag">HOLD</span>수익화 설계는 v1 완성 상태로 보류 — 플랜 · 결제 구조 · 4주 로드맵</li>
-        		</ul>
-        	</div>
-        </section>
-        <!--================End Devlog Metrics Area =================-->
-
-        <!--================Footer Area =================-->
-        <footer class="footer_area p_120" id="contact">
-        	<div class="container">
-        		<div class="row footer_inner">
-        			<div class="col-lg-5 col-sm-6">
-        				<aside class="f_widget ab_widget">
-        					<div class="f_title">
-        						<h3>About Me</h3>
-        					</div>
-        					<p>AI 품질 모니터링 서비스 AIM(qaaimsync.com)을 만들고 운영합니다. 이 페이지의 모든 수치는 실측 기록입니다.</p>
-        					<p><!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
-Copyright &copy;<script>document.write(new Date().getFullYear());</script> All rights reserved | This template is made with <i class="fa fa-heart-o" aria-hidden="true"></i> by <a href="https://colorlib.com" target="_blank">Colorlib</a>
-<!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
-</p>
-        				</aside>
-        			</div>
-        			<div class="col-lg-5 col-sm-6">
-        				<aside class="f_widget news_widget">
-        					<div class="f_title">
-        						<h3>Contact</h3>
-        					</div>
-        					<p>이메일 한 통이면 충분합니다.</p>
-        					<p><a href="mailto:shyunsu3@gmail.com">shyunsu3@gmail.com</a><br>
-        					<a href="https://github.com/Shin-H-S" target="_blank" rel="noopener">github.com/Shin-H-S</a><br>
-        					<a href="https://qaaimsync.com" target="_blank" rel="noopener">qaaimsync.com (AIM)</a><br>
-        					<a href="resume.pdf" download="신현수_이력서.pdf">이력서 PDF 다운로드</a></p>
-        				</aside>
-        			</div>
-        			<div class="col-lg-2">
-        				<aside class="f_widget social_widget">
-        					<div class="f_title">
-        						<h3>Links</h3>
-        					</div>
-        					<p>코드와 서비스는 여기에</p>
-        					<ul class="list">
-        						<li><a href="https://github.com/Shin-H-S" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa fa-github"></i></a></li>
-        						<li><a href="mailto:shyunsu3@gmail.com" aria-label="이메일"><i class="fa fa-envelope-o"></i></a></li>
-        						<li><a href="https://qaaimsync.com" target="_blank" rel="noopener" aria-label="AIM 서비스"><i class="fa fa-globe"></i></a></li>
-
-        					</ul>
-        				</aside>
-        			</div>
-        		</div>
-        	</div>
-        </footer>
-        <!--================End Footer Area =================-->
-
-        <!-- Optional JavaScript -->
-        <!-- jQuery first, then Popper.js, then Bootstrap JS -->
-        <script src="js/jquery-3.2.1.min.js"></script>
-        <script src="js/popper.js"></script>
-        <script src="js/bootstrap.min.js"></script>
-        <script src="js/stellar.js"></script>
-        <script src="vendors/lightbox/simpleLightbox.min.js"></script>
-        <script src="vendors/nice-select/js/jquery.nice-select.min.js"></script>
-        <script src="vendors/isotope/imagesloaded.pkgd.min.js"></script>
-        <script src="vendors/isotope/isotope-min.js"></script>
-        <script src="vendors/owl-carousel/owl.carousel.min.js"></script>
-
-        <script src="vendors/counter-up/jquery.waypoints.min.js"></script>
-        <script src="vendors/counter-up/jquery.counterup.min.js"></script>
-
-        <script src="js/theme.js"></script>
-    </body>
+	<script src="assets/site.js?v=6" defer></script>
+</body>
 </html>
