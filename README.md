@@ -17,6 +17,8 @@
 
 `site.css`나 `site.js`를 고치면 두 HTML에 있는 `?v=N`의 숫자를 올립니다. 올리지 않으면 방문자의 브라우저가 예전 파일을 계속 씁니다.
 
+링크 미리보기 그림 `img/og-image.png`를 바꿀 때도 두 HTML의 `og:image` 주소에 붙은 `?v=N`을 올립니다. 메신저는 그림을 주소별로 오래 기억해서, 주소가 같으면 예전 그림을 계속 보여 줍니다.
+
 ## 출처
 
 - 글꼴: [Pretendard](https://github.com/orioncactus/pretendard) (SIL Open Font License 1.1)
